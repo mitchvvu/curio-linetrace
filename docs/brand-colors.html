@@ -1,0 +1,1502 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Curio · 品牌配色规范</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --panel: #fafafa;
+    --panel-2: #f4f4f4;
+    --border: #e8e8e8;
+    --border-2: #d6d6d6;
+    --text: #111111;
+    --text-2: #555555;
+    --text-3: #8a8a8a;
+    --accent: #c7f242;
+    --accent-ink: #8ab007;
+    --accent-soft: #ececec;
+  }
+  :root[data-page="dark"] {
+    --bg: #070707;
+    --panel: #121212;
+    --panel-2: #1d1d1d;
+    --border: #333333;
+    --border-2: #3d3d3d;
+    --text: #f5f5f5;
+    --text-2: #b8b8b8;
+    --text-3: #7e7e7e;
+    --accent: #d9ff3a;
+    --accent-ink: #d9ff3a;
+    --accent-soft: #2e2e2e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px 28px 72px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC",
+      "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  header { padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+  h1 { margin: 0 0 6px; font-size: 24px; font-weight: 650; letter-spacing: -0.4px; }
+  .sub { margin: 0; color: var(--text-2); font-size: 13px; }
+  .meta { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 24px; padding: 0 9px; border-radius: 6px;
+    border: 1px solid var(--border-2);
+    background: var(--panel);
+    color: var(--text-2); font-size: 12px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-ink); }
+
+  /* ---------- view tabs ---------- */
+  .tabs {
+    display: flex; gap: 4px; margin-top: 16px;
+    padding: 4px; border-radius: 10px; background: var(--panel-2);
+    width: fit-content;
+  }
+  .tab {
+    height: 32px; padding: 0 16px; border: 1px solid transparent; border-radius: 7px;
+    background: transparent; color: var(--text-2);
+    font: inherit; font-size: 13px; cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.is-active {
+    background: var(--bg); border-color: var(--border);
+    color: var(--text); font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0,0,0,.05);
+  }
+
+  section.view { margin-top: 26px; }
+  section.view[hidden] { display: none; }
+  h2 {
+    margin: 0 0 4px; font-size: 16px; font-weight: 650;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h2::before { content: ""; width: 3px; height: 15px; border-radius: 2px; background: var(--accent-ink); }
+  .desc { margin: 0 0 14px; color: var(--text-2); font-size: 13px; }
+  .hint { color: var(--text-3); font-size: 12px; }
+  .block { margin-top: 30px; }
+
+  .group-label {
+    margin: 16px 0 8px; font-size: 12px; font-weight: 600;
+    color: var(--text-3); letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(238px, 1fr)); gap: 10px; }
+  .card {
+    border: 1px solid var(--border); border-radius: 10px;
+    background: var(--panel); overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .chip {
+    height: 62px; display: flex; align-items: flex-end; justify-content: space-between;
+    padding: 8px 10px; cursor: pointer;
+    border-bottom: 1px solid var(--border);
+  }
+  .chip span {
+    font-size: 12px; font-weight: 600; padding: 2px 6px; border-radius: 4px;
+    background: rgba(255,255,255,.72); color: #111;
+    font-variant-numeric: tabular-nums;
+  }
+  .chip span.on-dark { background: rgba(0,0,0,.42); color: #fff; }
+  .chip.plain { cursor: pointer; box-shadow: inset 0 0 0 1px rgba(0,0,0,.05); }
+  .card-body { padding: 9px 11px 11px; display: flex; flex-direction: column; gap: 3px; }
+  .card-wide { grid-column: span 2; }
+  .name { font-size: 13px; font-weight: 600; }
+  .var { font-size: 12px; color: var(--accent-ink); font-family: ui-monospace, Consolas, monospace; }
+  .hsl { font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .use { font-size: 12px; color: var(--text-2); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th {
+    text-align: left; font-size: 12px; font-weight: 600; color: var(--text-3);
+    padding: 8px 10px; border-bottom: 1px solid var(--border); letter-spacing: 0.04em;
+  }
+  tbody td { padding: 9px 10px; border-bottom: 1px solid var(--panel-2); vertical-align: middle; }
+  tbody tr:hover td { background: var(--panel); }
+  .sw {
+    width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(0,0,0,.12);
+    margin-right: 8px; cursor: pointer; flex: 0 0 22px;
+  }
+  .cell-hex { display: flex; align-items: center; font-family: ui-monospace, Consolas, monospace; font-size: 12px; cursor: pointer; }
+  :root[data-page="dark"] .sw,
+  :root[data-page="dark"] .chip.plain { border-color: rgba(255,255,255,.16); }
+  code {
+    font-family: ui-monospace, Consolas, monospace; font-size: 12px;
+    background: var(--panel-2); border-radius: 4px; padding: 1px 5px; color: var(--text);
+    cursor: pointer;
+  }
+  code:hover { background: var(--accent); }
+
+  .gradient-bar { height: 54px; border-radius: 10px; border: 1px solid var(--border); }
+  .gradient-info { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .notes { margin: 10px 0 0; padding-left: 18px; color: var(--text-2); font-size: 13px; }
+  .notes li { margin-bottom: 5px; }
+
+  /* ---------- UI demo ---------- */
+  .demo {
+    --d-bg: #ffffff;
+    --d-panel: #fafafa;
+    --d-panel-2: #f4f4f4;
+    --d-hover: #f0f0f0;
+    --d-border: #e8e8e8;
+    --d-border-2: #d6d6d6;
+    --d-text: #111111;
+    --d-text-2: #555555;
+    --d-text-3: #8a8a8a;
+    --d-accent: #c7f242;
+    --d-accent-hover: #b9e32f;
+    --d-accent-ink: #8ab007;
+    --d-accent-fg: #111111;
+    --d-accent-soft: #ececec;
+    --d-accent-border: #dcdcdc;
+    --d-track: #e6e6e6;
+    --d-seg: #ededed;
+    --d-raised: #ffffff;
+    --d-canvas: #fafafa;
+    --d-dot: #dddddd;
+    --d-warning: #b45309;
+    --d-warning-soft: #fff7ed;
+    --d-warning-border: #fed7aa;
+    --d-danger: #dc2626;
+    --d-danger-soft: #fef2f2;
+    --d-danger-border: #fecaca;
+
+    margin-top: 14px;
+    padding: 22px;
+    border: 1px solid var(--border); border-radius: 14px;
+    background: var(--d-bg); color: var(--d-text);
+    display: grid; gap: 22px;
+  }
+  .demo[data-theme="dark"] {
+    --d-bg: #070707;
+    --d-panel: #121212;
+    --d-panel-2: #1d1d1d;
+    --d-hover: #282828;
+    --d-border: #333333;
+    --d-border-2: #3d3d3d;
+    --d-text: #f5f5f5;
+    --d-text-2: #b8b8b8;
+    --d-text-3: #7e7e7e;
+    --d-accent: #d9ff3a;
+    --d-accent-hover: #e6ff6b;
+    --d-accent-ink: #d9ff3a;
+    --d-accent-fg: #070707;
+    --d-accent-soft: #2e2e2e;
+    --d-accent-border: #3d3d3d;
+    --d-track: #2e2e2e;
+    --d-seg: #121212;
+    --d-raised: #282828;
+    --d-canvas: #070707;
+    --d-dot: #2c2c2c;
+    --d-warning: #fbbf24;
+    --d-warning-soft: #2a2113;
+    --d-warning-border: #4d3a17;
+    --d-danger: #f87171;
+    --d-danger-soft: #2b1717;
+    --d-danger-border: #4d2323;
+  }
+  .demo-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .demo-bar strong { font-size: 14px; font-weight: 650; }
+  .demo-note { color: var(--text-3); font-size: 12px; }
+  .demo-group { border-top: 1px dashed var(--d-border); padding-top: 18px; }
+  .demo-group:first-of-type { border-top: 0; padding-top: 0; }
+  .demo-group > h3 {
+    margin: 0 0 4px; font-size: 13px; font-weight: 650; color: var(--d-text);
+  }
+  .demo-group > .cap { margin: 0 0 12px; font-size: 12px; color: var(--d-text-3); }
+  .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .stack { display: flex; flex-direction: column; gap: 12px; }
+
+  .d-btn {
+    height: 34px; padding: 0 15px; border-radius: 8px; border: 1px solid transparent;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    font: inherit; font-size: 12px; font-weight: 560; cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .d-btn-primary { background: var(--d-accent); color: var(--d-accent-fg); }
+  .d-btn-primary:hover { background: var(--d-accent-hover); }
+  .d-btn-secondary { background: var(--d-panel); border-color: var(--d-border-2); color: var(--d-text); }
+  .d-btn-secondary:hover { background: var(--d-hover); }
+  .d-btn-ghost { background: transparent; color: var(--d-text-2); }
+  .d-btn-ghost:hover { background: var(--d-hover); color: var(--d-text); }
+  .d-btn[disabled] { opacity: .45; cursor: not-allowed; }
+
+  .d-seg {
+    display: inline-flex; position: relative; gap: 2px; padding: 3px;
+    border-radius: 8px; background: var(--d-seg);
+  }
+  .d-seg button {
+    height: 30px; padding: 0 16px; border: 1px solid transparent; border-radius: 6px;
+    background: transparent; color: var(--d-text-2); font: inherit; font-size: 12px; cursor: pointer;
+  }
+  .d-seg button.on {
+    background: var(--d-raised); border-color: var(--d-border);
+    color: var(--d-text); font-weight: 600;
+  }
+
+  .d-switch {
+    width: 38px; height: 21px; border-radius: 999px; position: relative;
+    border: 1px solid var(--d-border-2); background: var(--d-track); cursor: pointer;
+  }
+  .d-switch::after {
+    content: ""; position: absolute; top: 2px; left: 2px;
+    width: 15px; height: 15px; border-radius: 50%;
+    background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25);
+    transition: transform .16s;
+  }
+  .d-switch.on { background: var(--d-accent); border-color: var(--d-accent); }
+  .d-switch.on::after { transform: translateX(17px); }
+  .demo[data-theme="dark"] .d-switch::after { background: var(--d-bg); box-shadow: 0 0 0 1px rgba(255,255,255,.14); }
+
+  .d-range {
+    -webkit-appearance: none; appearance: none;
+    width: 210px; height: 4px; border-radius: 999px;
+    background: linear-gradient(to right, var(--d-accent-ink) 62%, var(--d-track) 62%);
+    outline: none;
+  }
+  .d-range::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%;
+    background: #fff; border: 2px solid var(--d-accent-ink);
+    box-shadow: 0 1px 4px rgba(0,0,0,.22);
+  }
+
+  .d-input {
+    height: 32px; width: 190px; padding: 0 10px;
+    border: 1px solid var(--d-border-2); border-radius: 7px;
+    background: var(--d-panel); color: var(--d-text);
+    font: inherit; font-size: 12px; outline: none;
+  }
+  .d-input:focus { border-color: var(--d-accent-ink); box-shadow: 0 0 0 3px var(--d-accent-soft); }
+  .d-field { display: flex; flex-direction: column; gap: 6px; }
+  .d-label { font-size: 12px; font-weight: 560; color: var(--d-text); }
+  .d-sub { font-size: 12px; color: var(--d-text-3); }
+
+  .d-badge {
+    height: 20px; padding: 0 7px; border-radius: 5px;
+    display: inline-flex; align-items: center;
+    background: var(--d-accent-soft); border: 1px solid var(--d-accent-border);
+    color: var(--d-accent-ink); font-size: 12px; font-weight: 600;
+  }
+  .d-badge-muted {
+    background: var(--d-panel-2); border-color: var(--d-border); color: var(--d-text-2);
+  }
+  .d-pill {
+    height: 26px; padding: 0 10px; border-radius: 7px;
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--d-panel-2); border: 1px solid var(--d-border);
+    color: var(--d-text-2); font-size: 12px;
+  }
+  .d-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--d-accent-ink); }
+
+  .d-panel {
+    border: 1px solid var(--d-border); border-radius: 12px; background: var(--d-panel);
+    padding: 14px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .d-canvas {
+    height: 132px; border-radius: 10px; background: var(--d-canvas);
+    background-image: radial-gradient(var(--d-dot) 1px, transparent 1px);
+    background-size: 20px 20px;
+    display: grid; place-items: center; color: var(--d-text-3); font-size: 12px;
+  }
+  .d-nav { display: flex; flex-direction: column; gap: 4px; width: 250px; }
+  .d-nav-item {
+    display: flex; align-items: center; gap: 9px; padding: 8px;
+    border: 1px solid transparent; border-radius: 9px; background: transparent;
+    color: var(--d-text); font: inherit; font-size: 13px; text-align: left; cursor: pointer;
+  }
+  .d-nav-item:hover { background: var(--d-hover); }
+  .d-nav-item.on {
+    background: var(--d-accent-soft); border-color: var(--d-accent-border); font-weight: 600;
+  }
+  .d-nav-icon {
+    width: 26px; height: 26px; border-radius: 7px; flex: 0 0 26px;
+    display: grid; place-items: center;
+    background: var(--d-panel-2); border: 1px solid var(--d-border);
+    color: var(--d-text-2); font-size: 12px;
+  }
+  .d-nav-item.on .d-nav-icon {
+    background: var(--d-panel); border-color: var(--d-accent-border); color: var(--d-accent-ink);
+  }
+  .d-nav-check {
+    margin-left: auto; width: 18px; height: 18px; border-radius: 50%;
+    background: var(--d-accent-ink); color: #fff;
+    display: grid; place-items: center; font-size: 11px;
+  }
+  .demo[data-theme="dark"] .d-nav-check { color: var(--d-accent-fg); }
+
+  .d-notice {
+    display: flex; gap: 8px; padding: 9px 11px; border-radius: 8px;
+    border: 1px solid var(--d-border); background: var(--d-panel-2);
+    font-size: 12px; line-height: 1.45; color: var(--d-text-2); max-width: 420px;
+  }
+  .d-notice.warn { background: var(--d-warning-soft); border-color: var(--d-warning-border); color: var(--d-warning); }
+  .d-notice.danger { background: var(--d-danger-soft); border-color: var(--d-danger-border); color: var(--d-danger); }
+
+  .d-table { width: 100%; border-collapse: collapse; font-size: 12px; color: var(--d-text); }
+  .d-table th {
+    text-align: left; padding: 8px; color: var(--d-text-3); font-weight: 600;
+    border-bottom: 1px solid var(--d-border);
+  }
+  .d-table td { padding: 8px; border-bottom: 1px solid var(--d-panel-2); }
+  .d-table tr:hover td { background: var(--d-hover); }
+
+  .d-progress { height: 6px; border-radius: 999px; background: var(--d-track); overflow: hidden; width: 240px; }
+  .d-progress > i { display: block; height: 100%; width: 64%; background: var(--d-accent); border-radius: 999px; }
+
+  .swatches { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .demo-split {
+    display: grid; grid-template-columns: minmax(0, 1fr) 236px;
+    gap: 22px; align-items: start;
+  }
+  .demo-left { min-width: 0; }
+  .demo-colors {
+    display: flex; flex-direction: column;
+    border: 1px solid var(--d-border); border-radius: 10px;
+    background: var(--d-panel); overflow: hidden;
+  }
+  .cf {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 10px; cursor: pointer;
+    border-top: 1px solid var(--d-border);
+    font-size: 12px;
+  }
+  .cf:first-child { border-top: 0; }
+  .cf:hover { background: var(--d-hover); }
+  .cf i {
+    width: 14px; height: 14px; border-radius: 4px; flex: 0 0 14px;
+    border: 1px solid rgba(0, 0, 0, .16);
+  }
+  .cf-n {
+    flex: 1; min-width: 0; color: var(--d-text-2);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .cf-h {
+    font-family: ui-monospace, Consolas, monospace;
+    color: var(--d-text); font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 900px) {
+    .demo-split { grid-template-columns: minmax(0, 1fr); }
+  }
+  .pill {
+    height: 24px; padding: 0 9px; border-radius: 6px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--border); background: var(--panel);
+    color: var(--text-2); font-size: 12px;
+    font-family: ui-monospace, Consolas, monospace;
+  }
+  .pill:hover { border-color: var(--accent-ink); color: var(--text); }
+  .pill i { width: 10px; height: 10px; border-radius: 3px; border: 1px solid rgba(0,0,0,.14); }
+  .pill::after {
+    content: attr(data-hex);
+    display: none;
+    font-family: ui-monospace, Consolas, monospace;
+    color: var(--text-2);
+  }
+  .pill:hover::after { display: inline; }
+
+  /* ---------- video ---------- */
+  .frames { display: flex; flex-direction: column; gap: 20px; }
+  .vsplit {
+    display: grid; grid-template-columns: minmax(0, 1fr) 236px;
+    gap: 16px; align-items: start;
+  }
+  .vlist {
+    display: flex; flex-direction: column;
+    border: 1px solid var(--border); border-radius: 10px;
+    background: var(--panel); overflow: hidden;
+  }
+  .vhead {
+    padding: 8px 10px; font-size: 12px; font-weight: 600;
+    color: var(--text); border-bottom: 1px solid var(--border);
+    background: var(--panel-2);
+  }
+  .vc {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 10px; cursor: pointer; font-size: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .vc:first-child { border-top: 0; }
+  .vc:hover { background: var(--panel-2); }
+  .vc i {
+    width: 14px; height: 14px; border-radius: 4px; flex: 0 0 14px;
+    border: 1px solid rgba(0, 0, 0, .16);
+  }
+  .vc-n {
+    flex: 1; min-width: 0; color: var(--text-2);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .vc-h {
+    font-family: ui-monospace, Consolas, monospace;
+    color: var(--text); font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 900px) {
+    .vsplit { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* ---------- title bar replica ---------- */
+  .tb {
+    --t-bg: #ffffff;
+    --t-border: #e8e8e8;
+    --t-text: #111111;
+    --t-text2: #555555;
+    --t-text3: #8a8a8a;
+    --t-panel: #fafafa;
+    --t-hover: #f0f0f0;
+    height: 46px;
+    display: flex; align-items: center; gap: 10px;
+    padding: 0 10px 0 14px;
+    background: var(--t-bg);
+    border: 1px solid var(--t-border);
+    border-radius: 8px;
+    color: var(--t-text);
+    overflow: visible;
+  }
+  .tb[data-tb="dark"] {
+    --t-bg: #070707;
+    --t-border: #333333;
+    --t-text: #f5f5f5;
+    --t-text2: #b8b8b8;
+    --t-text3: #7e7e7e;
+    --t-panel: #121212;
+    --t-hover: #282828;
+  }
+  .tb-brand { display: flex; align-items: center; gap: 8px; }
+  .tb-brand svg { display: block; border-radius: 7px; }
+  .tb-name { font-size: 14px; font-weight: 650; letter-spacing: -0.1px; }
+  .tb-actions { margin-left: auto; display: flex; align-items: center; gap: 3px; }
+  .tb-lang {
+    display: flex; align-items: center; gap: 6px;
+    height: 28px; padding: 0 8px 0 9px;
+    border: 1px solid var(--t-border); border-radius: 8px;
+    background: var(--t-panel); color: var(--t-text2);
+    font: inherit; font-size: 12px; cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .tb-lang:hover { background: var(--t-hover); color: var(--t-text); }
+  .tb-lang .ic { color: var(--t-text3); flex: 0 0 auto; }
+  .tb-lang-label { max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tb-icon {
+    width: 30px; height: 28px; border: 0; border-radius: 7px;
+    background: transparent; color: var(--t-text2);
+    display: grid; place-items: center; cursor: pointer;
+    transition: background .13s, color .13s;
+  }
+  .tb-icon:hover { background: var(--t-hover); color: var(--t-text); }
+  .tb-sep { width: 1px; height: 18px; background: var(--t-border); margin: 0 3px; }
+  .tb-wins { display: flex; align-items: center; margin-left: 3px; }
+  .tb-win {
+    width: 36px; height: 28px; border: 0; border-radius: 6px;
+    background: transparent; color: var(--t-text2);
+    display: grid; place-items: center; cursor: pointer;
+    transition: background .12s, color .12s;
+  }
+  .tb-win:hover { background: var(--t-hover); color: var(--t-text); }
+  .tb-win.close:hover { background: #e5484d; color: #ffffff; }
+  .tb svg.ic { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* language dropdown replica */
+  .tbstage {
+    --t-bg: #ffffff;
+    --t-border: #e8e8e8;
+    --t-text: #111111;
+    --t-text2: #555555;
+    --t-text3: #8a8a8a;
+    --t-panel: #fafafa;
+    --t-hover: #f0f0f0;
+    --t-soft: #ececec;
+    --t-softborder: #dcdcdc;
+    --t-ink: #8ab007;
+    position: relative;
+    padding: 22px 20px 172px;
+    background: var(--t-bg);
+    border: 1px solid var(--t-border);
+    border-radius: 8px;
+  }
+  .tbstage[data-tb="dark"] {
+    --t-bg: #070707;
+    --t-border: #333333;
+    --t-text: #f5f5f5;
+    --t-text2: #b8b8b8;
+    --t-text3: #7e7e7e;
+    --t-panel: #121212;
+    --t-hover: #282828;
+    --t-soft: #2e2e2e;
+    --t-softborder: #3d3d3d;
+    --t-ink: #d9ff3a;
+  }
+  .tbstage svg.ic { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tbmenu { position: relative; width: 152px; }
+  .tb-lang.is-open { border-color: var(--t-softborder); color: var(--t-text); }
+  .tb-lang.is-open .chev { transform: rotate(180deg); }
+  .tb-menu {
+    position: absolute; top: calc(100% + 6px); left: 0; min-width: 148px;
+    padding: 5px; display: flex; flex-direction: column; gap: 2px;
+    background: var(--t-panel); border: 1px solid var(--t-border);
+    border-radius: 10px; box-shadow: 0 12px 32px rgba(20, 20, 30, .1);
+    z-index: 2;
+  }
+  .tbstage[data-tb="dark"] .tb-menu { box-shadow: 0 16px 42px rgba(0, 0, 0, .5); }
+  .tb-opt {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    height: 30px; padding: 0 9px; border-radius: 7px;
+    color: var(--t-text2); font-size: 12px; cursor: pointer;
+  }
+  .tb-opt:hover { background: var(--t-hover); color: var(--t-text); }
+  .tb-opt.active { background: var(--t-soft); color: var(--t-ink); font-weight: 600; }
+  .frame {
+    aspect-ratio: 16 / 9; border-radius: 12px; position: relative; overflow: hidden;
+    padding: 24px 26px; display: flex; flex-direction: column; justify-content: flex-end;
+    border: 1px solid var(--border);
+  }
+  .frame-dark {
+    background: radial-gradient(120% 120% at 20% 10%, #1a1a1a 0%, #0e0e0e 60%, #0e0e0e 100%);
+  }
+  .frame-light {
+    background: linear-gradient(160deg, #ffffff 0%, #fafafa 70%, #f4f4f4 100%);
+  }
+  .frame .kicker {
+    font-size: 11px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 10px;
+  }
+  .frame .title { font-size: 26px; font-weight: 680; letter-spacing: -.6px; line-height: 1.25; margin: 0 0 8px; }
+  .frame .line { font-size: 13px; line-height: 1.6; margin: 0 0 14px; max-width: 88%; }
+  .frame .bare { width: 56px; height: 4px; border-radius: 2px; }
+  .frame .time {
+    position: absolute; top: 18px; right: 20px; font-size: 11px;
+    padding: 3px 8px; border-radius: 5px; font-variant-numeric: tabular-nums;
+  }
+  .frame-dark .kicker { color: #8ab007; }
+  .frame-dark .title { color: #f5f5f5; }
+  .frame-dark .title em { font-style: normal; color: #d9ff3a; }
+  .frame-dark .line { color: #b8b8b8; }
+  .frame-dark .bare { background: #d9ff3a; }
+  .frame-dark .time { color: #b8b8b8; border: 1px solid #303030; background: rgba(26,26,26,.8); }
+  .frame-light .kicker { color: #8ab007; }
+  .frame-light .title { color: #111111; }
+  .frame-light .title em { font-style: normal; background: #c7f242; color: #111111; padding: 0 6px; border-radius: 4px; }
+  .frame-light .line { color: #555555; }
+  .frame-light .bare { background: #8ab007; }
+  .frame-light .time { color: #555555; border: 1px solid #e8e8e8; background: rgba(255,255,255,.85); }
+
+  #toast {
+    position: fixed; left: 50%; bottom: 32px; transform: translate(-50%, 10px);
+    padding: 8px 16px; border-radius: 8px;
+    background: var(--text); color: var(--bg); font-size: 12px;
+    opacity: 0; pointer-events: none; transition: opacity .16s, transform .16s; z-index: 99;
+  }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+  footer { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--border); color: var(--text-3); font-size: 12px; }
+
+  @media (max-width: 720px) {
+    body { padding: 20px 16px 56px; }
+    .frame { padding: 18px; }
+    .frame .title { font-size: 20px; }
+  }
+  @media (max-width: 560px) {
+    .card-wide { grid-column: span 1; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Curio · 品牌配色规范</h1>
+    <p class="sub">绿色强调体系 + 全灰度中性基底。点击任意色块、色号或胶囊即可复制。</p>
+    <div class="meta">
+      <span class="tag"><i class="dot"></i>绿色主题</span>
+      <span class="tag">浅色 / 深色双主题</span>
+      <span class="tag">v0.5.1</span>
+      <span class="tag">中性面饱和度 = 0</span>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab is-active" data-view="view-palette">配色规范</button>
+      <button class="tab" data-view="view-demo">界面示例</button>
+      <button class="tab" data-view="view-title">标题设计</button>
+      <button class="tab" data-view="view-video">视频配色</button>
+    </nav>
+  </header>
+
+  <!-- ============================ 配色规范 ============================ -->
+  <section class="view" id="view-palette">
+    <div class="tabs" style="margin-top:18px;margin-bottom:0">
+      <button class="tab is-active" data-page-theme="light">浅色背景</button>
+      <button class="tab" data-page-theme="dark">深色背景</button>
+    </div>
+    <div class="block" style="margin-top:22px">
+      <h2>1. 绿色色板</h2>
+      <p class="desc">全系色相集中在 70°–77°（黄绿区间：60° 为黄、120° 为纯绿）。度数越小越偏黄，越大越偏「纯绿」。</p>
+
+      <div class="group-label">浅色模式</div>
+      <div class="grid">
+        <div class="card">
+          <div class="chip" data-copy="#c7f242" style="background:#c7f242"><span>#c7f242</span></div>
+          <div class="card-body">
+            <div class="name">亮柠檬绿（填充）</div>
+            <div class="var">--accent</div>
+            <div class="hsl">H 74.7° · S 87% · L 60%</div>
+            <div class="use">主按钮底、开关开启轨道、拖拽虚线框、焦点描边</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="chip" data-copy="#8ab007" style="background:#8ab007"><span>#8ab007</span></div>
+          <div class="card-body">
+            <div class="name">强调绿（线条）</div>
+            <div class="var">--accent-text / --accent-icon / --accent-strong</div>
+            <div class="hsl">H 73.5° · S 92% · L 36%</div>
+            <div class="use">绿色文字、图标、对勾、状态点、直方图、滑杆</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="chip" data-copy="#b9e32f" style="background:#b9e32f"><span>#b9e32f</span></div>
+          <div class="card-body">
+            <div class="name">悬停绿</div>
+            <div class="var">--accent-hover</div>
+            <div class="hsl">H 74.0° · S 76% · L 54%</div>
+            <div class="use">仅主按钮 hover，同色相亮一档</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="chip" data-copy="#111111" style="background:#111111"><span class="on-dark">#111111</span></div>
+          <div class="card-body">
+            <div class="name">前景色</div>
+            <div class="var">--accent-fg</div>
+            <div class="hsl">纯中性</div>
+            <div class="use">叠在亮柠檬绿上的文字与勾线</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="group-label">深色模式</div>
+      <div class="grid">
+        <div class="card card-wide">
+          <div class="chip" data-copy="#d9ff3a" style="background:#d9ff3a"><span>#d9ff3a</span></div>
+          <div class="card-body">
+            <div class="name">亮柠檬绿（唯一强调色）</div>
+            <div class="var">--accent / --accent-text / --accent-icon</div>
+            <div class="hsl">H 71.6° · S 100% · L 61%</div>
+            <div class="use">深色模式所有绿色强调共用此值</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="chip" data-copy="#e6ff6b" style="background:#e6ff6b"><span>#e6ff6b</span></div>
+          <div class="card-body">
+            <div class="name">悬停绿</div>
+            <div class="var">--accent-hover</div>
+            <div class="hsl">H 70.1° · S 100% · L 71%</div>
+            <div class="use">仅主按钮 hover</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="chip" data-copy="#070707" style="background:#070707"><span class="on-dark">#070707</span></div>
+          <div class="card-body">
+            <div class="name">前景色</div>
+            <div class="var">--accent-fg</div>
+            <div class="hsl">纯中性（最深）</div>
+            <div class="use">深色亮绿底上的文字与勾线</div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="notes">
+        <li>浅色：<code data-copy="#c7f242">#c7f242</code> → <code data-copy="#b9e32f">#b9e32f</code> → <code data-copy="#8ab007">#8ab007</code>，三段同色相（73°–75°）。</li>
+        <li>深色：<code data-copy="#d9ff3a">#d9ff3a</code> 一色承担全部强调，hover 用 <code data-copy="#e6ff6b">#e6ff6b</code>。</li>
+        <li>实际只需记住 <strong>浅色一深一浅、深色一色两档</strong>，共 2 个色相档 + 1 个 hover 派生色。</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h2>2. 背景与中性色示例</h2>
+      <p class="desc">深浅两套主题的背景层级、描边与文字色，点击色块即可复制。</p>
+
+      <div class="group-label">浅色模式</div>
+      <div class="grid">
+        <div class="card">
+          <div class="chip plain" data-copy="#ffffff" style="background:#ffffff"></div>
+          <div class="card-body">
+            <div class="name">窗口底色</div>
+            <div class="var">--bg · #ffffff</div>
+            <div class="use">页面、侧边栏、标题栏底</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="chip plain" data-copy="#fafafa" style="background:#fafafa"></div>
+          <div class="card-body">
+            <div class="name">面板底</div>
+            <div class="var">--panel · #fafafa</div>
+            <div class="use">预览卡片、下拉菜单、浮层</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="chip plain" data-copy="#f4f4f4" style="background:#f4f4f4"></div>
+          <div class="card-body">
+            <div class="name">次级块</div>
+            <div class="var">--panel-soft · #f4f4f4</div>
+            <div class="use">信息条、统计块、直方图底</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="chip plain" data-copy="#f0f0f0" style="background:#f0f0f0"></div>
+          <div class="card-body">
+            <div class="name">悬停态</div>
+            <div class="var">--hover · #f0f0f0</div>
+            <div class="use">列表项、图标按钮悬停</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="chip plain" data-copy="#e8e8e8" style="background:#e8e8e8"></div>
+          <div class="card-body">
+            <div class="name">描边 / 分隔</div>
+            <div class="var">--border · #e8e8e8</div>
+            <div class="use">卡片描边、区域分隔线</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="chip plain" data-copy="#111111" style="background:#111111"></div>
+          <div class="card-body">
+            <div class="name">正文文字</div>
+            <div class="var">--text · #111111</div>
+            <div class="use">标题与正文，白底上对比 18.9 : 1</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="group-label">深色模式</div>
+      <div class="grid">
+        <div class="card">
+          <div class="chip plain" data-copy="#070707" style="background:#070707"></div>
+          <div class="card-body">
+            <div class="name">窗口底色（最深）</div>
+            <div class="var">--bg · #070707</div>
+            <div class="use">不用纯黑，保留一点层次</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="chip plain" data-copy="#121212" style="background:#121212"></div>
+          <div class="card-body">
+            <div class="name">面板底</div>
+            <div class="var">--panel · #121212</div>
+            <div class="use">预览卡片、下拉菜单、浮层</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="chip plain" data-copy="#1d1d1d" style="background:#1d1d1d"></div>
+          <div class="card-body">
+            <div class="name">次级块</div>
+            <div class="var">--panel-soft · #1d1d1d</div>
+            <div class="use">信息条、统计块、直方图底</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="chip plain" data-copy="#282828" style="background:#282828"></div>
+          <div class="card-body">
+            <div class="name">悬停态</div>
+            <div class="var">--hover · #282828</div>
+            <div class="use">列表项、图标按钮悬停</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="chip plain" data-copy="#333333" style="background:#333333"></div>
+          <div class="card-body">
+            <div class="name">描边 / 分隔</div>
+            <div class="var">--border · #333333</div>
+            <div class="use">卡片描边、区域分隔线</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="chip plain" data-copy="#f5f5f5" style="background:#f5f5f5"></div>
+          <div class="card-body">
+            <div class="name">正文文字</div>
+            <div class="var">--text · #f5f5f5</div>
+            <div class="use">标题与正文，深底上对比 18.5 : 1</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>3. 变量映射</h2>
+      <p class="desc">定义在 <code>src/styles.css</code>，浅色为默认主题，深色由 <code>:root[data-theme="dark"]</code> 覆盖。</p>
+      <table>
+        <thead><tr><th>变量</th><th>浅色</th><th>深色</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td><code>--accent</code></td><td class="cell-hex" data-copy="#c7f242">#c7f242</td><td class="cell-hex" data-copy="#d9ff3a">#d9ff3a</td><td>主按钮、开关开启、拖拽虚线框、焦点描边</td></tr>
+          <tr><td><code>--accent-hover</code></td><td class="cell-hex" data-copy="#b9e32f">#b9e32f</td><td class="cell-hex" data-copy="#e6ff6b">#e6ff6b</td><td>主按钮悬停</td></tr>
+          <tr><td><code>--accent-strong</code></td><td class="cell-hex" data-copy="#8ab007">#8ab007</td><td class="cell-hex" data-copy="#d9ff3a">#d9ff3a</td><td>绿色文字（图层名、混合模式数值）</td></tr>
+          <tr><td><code>--accent-text</code></td><td class="cell-hex" data-copy="#8ab007">#8ab007</td><td class="cell-hex" data-copy="#d9ff3a">#d9ff3a</td><td>Divide、推荐值、步骤徽标、当前语言项</td></tr>
+          <tr><td><code>--accent-icon</code></td><td class="cell-hex" data-copy="#8ab007">#8ab007</td><td class="cell-hex" data-copy="#d9ff3a">#d9ff3a</td><td>图标、对勾底、状态点、直方图、滑杆填充与描边</td></tr>
+          <tr><td><code>--accent-fg</code></td><td class="cell-hex" data-copy="#111111">#111111</td><td class="cell-hex" data-copy="#070707">#070707</td><td>亮绿底上的文字 / 勾线</td></tr>
+          <tr><td><code>--success</code></td><td class="cell-hex" data-copy="#8ab007">#8ab007</td><td class="cell-hex" data-copy="#d9ff3a">#d9ff3a</td><td>与强调绿统一（引擎点、成功 Toast）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="block">
+      <h2>4. 中性基底（全灰度，饱和度 0）</h2>
+      <p class="desc">浅色由白向深灰递进；深色由 <code>#070707</code> 向上抬升，不使用纯黑 <code>#000000</code>。</p>
+      <table>
+        <thead><tr><th>变量</th><th>浅色</th><th>深色</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td><code>--bg</code></td><td class="cell-hex" data-copy="#ffffff"><i class="sw" style="background:#ffffff"></i>#ffffff</td><td class="cell-hex" data-copy="#070707"><i class="sw" style="background:#070707"></i>#070707</td><td>窗口底色</td></tr>
+          <tr><td><code>--bg-soft</code> / <code>--panel</code></td><td class="cell-hex" data-copy="#fafafa"><i class="sw" style="background:#fafafa"></i>#fafafa</td><td class="cell-hex" data-copy="#121212"><i class="sw" style="background:#121212"></i>#121212</td><td>预览卡片、面板底</td></tr>
+          <tr><td><code>--panel-soft</code></td><td class="cell-hex" data-copy="#f4f4f4"><i class="sw" style="background:#f4f4f4"></i>#f4f4f4</td><td class="cell-hex" data-copy="#1d1d1d"><i class="sw" style="background:#1d1d1d"></i>#1d1d1d</td><td>信息条、统计块、直方图底、语言选项</td></tr>
+          <tr><td><code>--hover</code></td><td class="cell-hex" data-copy="#f0f0f0"><i class="sw" style="background:#f0f0f0"></i>#f0f0f0</td><td class="cell-hex" data-copy="#282828"><i class="sw" style="background:#282828"></i>#282828</td><td>悬停态、下拉项悬停</td></tr>
+          <tr><td><code>--accent-soft</code></td><td class="cell-hex" data-copy="#ececec"><i class="sw" style="background:#ececec"></i>#ececec</td><td class="cell-hex" data-copy="#2e2e2e"><i class="sw" style="background:#2e2e2e"></i>#2e2e2e</td><td>选中态底、徽标底、空态图标底</td></tr>
+          <tr><td><code>--accent-border</code></td><td class="cell-hex" data-copy="#dcdcdc"><i class="sw" style="background:#dcdcdc"></i>#dcdcdc</td><td class="cell-hex" data-copy="#3d3d3d"><i class="sw" style="background:#3d3d3d"></i>#3d3d3d</td><td>选中态描边</td></tr>
+          <tr><td><code>--border</code></td><td class="cell-hex" data-copy="#e8e8e8"><i class="sw" style="background:#e8e8e8"></i>#e8e8e8</td><td class="cell-hex" data-copy="#333333"><i class="sw" style="background:#333333"></i>#333333</td><td>分隔线、卡片描边</td></tr>
+          <tr><td><code>--border-strong</code></td><td class="cell-hex" data-copy="#d6d6d6"><i class="sw" style="background:#d6d6d6"></i>#d6d6d6</td><td class="cell-hex" data-copy="#3d3d3d"><i class="sw" style="background:#3d3d3d"></i>#3d3d3d</td><td>输入框、次按钮、滚动条</td></tr>
+          <tr><td><code>--divider</code></td><td class="cell-hex" data-copy="#efefef"><i class="sw" style="background:#efefef"></i>#efefef</td><td class="cell-hex" data-copy="#242424"><i class="sw" style="background:#242424"></i>#242424</td><td>卡片内细分隔线</td></tr>
+          <tr><td><code>--track</code></td><td class="cell-hex" data-copy="#e6e6e6"><i class="sw" style="background:#e6e6e6"></i>#e6e6e6</td><td class="cell-hex" data-copy="#2e2e2e"><i class="sw" style="background:#2e2e2e"></i>#2e2e2e</td><td>滑杆 / 开关未填充轨道</td></tr>
+          <tr><td><code>--seg-bg</code></td><td class="cell-hex" data-copy="#ededed"><i class="sw" style="background:#ededed"></i>#ededed</td><td class="cell-hex" data-copy="#121212"><i class="sw" style="background:#121212"></i>#121212</td><td>分段控件底槽</td></tr>
+          <tr><td><code>--raised</code></td><td class="cell-hex" data-copy="#ffffff"><i class="sw" style="background:#ffffff"></i>#ffffff</td><td class="cell-hex" data-copy="#282828"><i class="sw" style="background:#282828"></i>#282828</td><td>浮起表面：分段控件选中块（比底槽亮一档）</td></tr>
+          <tr><td><code>--canvas</code></td><td class="cell-hex" data-copy="#fafafa"><i class="sw" style="background:#fafafa"></i>#fafafa</td><td class="cell-hex" data-copy="#070707"><i class="sw" style="background:#070707"></i>#070707</td><td>预览画布底</td></tr>
+          <tr><td><code>--canvas-dot</code></td><td class="cell-hex" data-copy="#dddddd"><i class="sw" style="background:#dddddd"></i>#dddddd</td><td class="cell-hex" data-copy="#2c2c2c"><i class="sw" style="background:#2c2c2c"></i>#2c2c2c</td><td>画布点阵</td></tr>
+          <tr><td><code>--text</code></td><td class="cell-hex" data-copy="#111111"><i class="sw" style="background:#111111"></i>#111111</td><td class="cell-hex" data-copy="#f5f5f5"><i class="sw" style="background:#f5f5f5"></i>#f5f5f5</td><td>标题、正文主色</td></tr>
+          <tr><td><code>--text-2</code></td><td class="cell-hex" data-copy="#555555"><i class="sw" style="background:#555555"></i>#555555</td><td class="cell-hex" data-copy="#b8b8b8"><i class="sw" style="background:#b8b8b8"></i>#b8b8b8</td><td>次级说明文字</td></tr>
+          <tr><td><code>--text-3</code></td><td class="cell-hex" data-copy="#8a8a8a"><i class="sw" style="background:#8a8a8a"></i>#8a8a8a</td><td class="cell-hex" data-copy="#7e7e7e"><i class="sw" style="background:#7e7e7e"></i>#7e7e7e</td><td>辅助说明、单位、占位提示</td></tr>
+        </tbody>
+      </table>
+      <p class="hint">深色背景梯度：#070707 → #121212 → #1d1d1d → #282828 → #333333。半透明层：--chip-bg rgba(250,250,250,.86) / rgba(18,18,18,.82)；--overlay rgba(255,255,255,.7) / rgba(7,7,7,.66)；--scrim rgba(17,17,17,.44) / rgba(0,0,0,.62)。</p>
+      <p class="hint">功能语义色不属于绿色体系，仅用于提示：--warning #b45309 / #fbbf24，--danger #dc2626 / #f87171。</p>
+    </div>
+
+    <div class="block">
+      <h2>5. 使用范围</h2>
+      <table>
+        <thead><tr><th>绿色</th><th>出现在</th></tr></thead>
+        <tbody>
+          <tr><td><code>--accent</code> 浅 #c7f242 / 深 #d9ff3a</td><td>「选择图片」「生成矢量预览」主按钮、开关开启轨道、拖拽文件虚线框、焦点描边</td></tr>
+          <tr><td><code>--accent-icon</code> 浅 #8ab007 / 深 #d9ff3a</td><td>侧边栏选中项图标、工作流完成对勾、「预览」标题前状态点、空态大图标、信息条 / 提示条 / Toast / 语言列表对勾、图层小图标、直方图填充、笔刷粗细滑杆填充条与滑块描边、色阶手柄描边</td></tr>
+          <tr><td><code>--accent-text</code> / <code>--accent-strong</code></td><td>Divide 标签、推荐值徽标、步骤编号徽标、当前语言项文字、图层名与混合模式文字</td></tr>
+          <tr><td><code>--accent-fg</code></td><td>主按钮文字、开关旋钮（浅色）、圆形对勾的勾线（浅色）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="block">
+      <h2>6. 对比度与限制</h2>
+      <table>
+        <thead><tr><th>组合</th><th>对比度</th><th>结论</th></tr></thead>
+        <tbody>
+          <tr><td>#111111 on #c7f242</td><td>14.57 : 1</td><td>主按钮可放大号 / 小号文字</td></tr>
+          <tr><td>#070707 on #d9ff3a</td><td>17.57 : 1</td><td>深色主按钮可放心用深色字</td></tr>
+          <tr><td>#d9ff3a on #070707</td><td>17.57 : 1</td><td>深色图标 / 文字足够清晰</td></tr>
+          <tr><td>#8ab007 on #fafafa</td><td>2.43 : 1</td><td>仅适合图标与短标签，不用于正文</td></tr>
+          <tr><td>#c7f242 on #fafafa</td><td>1.24 : 1</td><td>绝对不能当文字色，只能作底色</td></tr>
+        </tbody>
+      </table>
+      <ul class="notes">
+        <li>绿色文字只用于短标签、徽标、当前项；说明性正文用 --text / --text-2。</li>
+        <li>亮柠檬绿（#c7f242 / #d9ff3a）只作填充，上面必须叠 --accent-fg，不要叠白色字。</li>
+        <li>弱化选中用中性灰底 + 灰描边（--accent-soft / --accent-border），不要用绿色降透明度替代。</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h2>7. 品牌图形</h2>
+      <p class="desc">应用内 Logo 与应用图标使用同一条绿色渐变（线性，(0,0) → (1,1)）。</p>
+      <div class="gradient-bar" style="background:linear-gradient(135deg,#e2ff7a 0%,#c7f242 55%,#a8d92b 100%)"></div>
+      <div class="gradient-info">
+        <code data-copy="#e2ff7a">#e2ff7a · 0</code>
+        <code data-copy="#c7f242">#c7f242 · 0.55</code>
+        <code data-copy="#a8d92b">#a8d92b · 1</code>
+        <code data-copy="#111111">笔迹 #111111</code>
+      </div>
+      <ul class="notes">
+        <li>图标中间的笔迹曲线为深色 #111111，圆头端点，右下保留一个镂空圆洞。</li>
+        <li>源文件 src-tauri/icons/app-icon.svg，修改后执行 npx tauri icon src-tauri/icons/app-icon.svg 重新生成全部尺寸。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================ 界面示例 ============================ -->
+  <section class="view" id="view-demo" hidden>
+    <h2 style="margin-top:22px">界面示例</h2>
+    <p class="desc">用同一套变量搭建的常用界面元素，切换主题即整套换色。右侧列出该组用到的色号，点击复制。</p>
+
+    <div class="tabs" style="margin-bottom:0">
+      <button class="tab is-active" data-demo-theme="light">浅色</button>
+      <button class="tab" data-demo-theme="dark">深色</button>
+    </div>
+
+    <div class="demo" id="demo" data-theme="light">
+      <div class="demo-bar">
+        <div class="stack" style="gap:2px">
+          <strong>图像清理</strong>
+          <span class="demo-note">Divide 混合 · 高斯模糊 · 单线 / 轮廓 + 填充</span>
+        </div>
+        <div class="row">
+          <span class="d-badge">Divide</span>
+          <span class="d-badge d-badge-muted">推荐值</span>
+          <span class="d-pill"><i class="d-dot"></i>本地离线处理</span>
+        </div>
+      </div>
+
+      <div class="demo-group">
+        <h3>1. 文字层级</h3>
+        <div class="demo-split">
+          <div class="demo-left">
+            <p class="cap">主标题、正文、辅助说明、强调文字</p>
+            <div class="stack">
+              <div style="font-size:20px;font-weight:650;color:var(--d-text)">拖入手写签名图片</div>
+              <div style="font-size:13px;color:var(--d-text-2)">支持 PNG / JPG / WEBP / BMP / TIFF，也可以点击下方按钮选择文件。</div>
+              <div style="font-size:12px;color:var(--d-text-3)">图片只在本机处理，不会上传。</div>
+              <div style="font-size:13px;color:var(--d-accent-ink);font-weight:600">笔刷粗细 30 px · 色阶 0 – 255</div>
+            </div>
+          </div>
+          <div class="demo-colors">
+            <div class="cf" data-l="#111111" data-d="#f5f5f5"><i style="background:#111111"></i><span class="cf-n">正文</span><span class="cf-h">#111111</span></div>
+            <div class="cf" data-l="#555555" data-d="#b8b8b8"><i style="background:#555555"></i><span class="cf-n">次级</span><span class="cf-h">#555555</span></div>
+            <div class="cf" data-l="#8a8a8a" data-d="#7e7e7e"><i style="background:#8a8a8a"></i><span class="cf-n">辅助</span><span class="cf-h">#8a8a8a</span></div>
+            <div class="cf" data-l="#8ab007" data-d="#d9ff3a"><i style="background:#8ab007"></i><span class="cf-n">强调</span><span class="cf-h">#8ab007</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-group">
+        <h3>2. 按钮</h3>
+        <div class="demo-split">
+          <div class="demo-left">
+            <p class="cap">主按钮、次按钮、幽灵按钮、禁用态</p>
+            <div class="row">
+              <button class="d-btn d-btn-primary">选择图片</button>
+              <button class="d-btn d-btn-secondary">重新载入</button>
+              <button class="d-btn d-btn-ghost">取消</button>
+              <button class="d-btn d-btn-primary" disabled>生成中</button>
+            </div>
+          </div>
+          <div class="demo-colors">
+            <div class="cf" data-l="#c7f242" data-d="#d9ff3a"><i style="background:#c7f242"></i><span class="cf-n">主按钮</span><span class="cf-h">#c7f242</span></div>
+            <div class="cf" data-l="#b9e32f" data-d="#e6ff6b"><i style="background:#b9e32f"></i><span class="cf-n">主按钮 hover</span><span class="cf-h">#b9e32f</span></div>
+            <div class="cf" data-l="#111111" data-d="#070707"><i style="background:#111111"></i><span class="cf-n">按钮文字</span><span class="cf-h">#111111</span></div>
+            <div class="cf" data-l="#d6d6d6" data-d="#3d3d3d"><i style="background:#d6d6d6"></i><span class="cf-n">次按钮描边</span><span class="cf-h">#d6d6d6</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-group">
+        <h3>3. 分段控件 · 开关 · 滑杆</h3>
+        <div class="demo-split">
+          <div class="demo-left">
+            <p class="cap">模式切换、参数开关、数值滑杆</p>
+            <div class="stack">
+              <div class="row">
+                <div class="d-seg">
+                  <button class="on">自动</button>
+                  <button>手动</button>
+                </div>
+                <div class="d-switch on"></div>
+                <span class="d-sub">笔刷填充</span>
+                <div class="d-switch"></div>
+                <span class="d-sub">反相笔迹</span>
+              </div>
+              <div class="row">
+                <span class="d-label" style="width:74px">笔刷粗细</span>
+                <input class="d-range" type="range" min="1" max="100" value="62" />
+                <span class="d-sub">100 px</span>
+              </div>
+            </div>
+          </div>
+          <div class="demo-colors">
+            <div class="cf" data-l="#ededed" data-d="#121212"><i style="background:#ededed"></i><span class="cf-n">分段控件底</span><span class="cf-h">#ededed</span></div>
+            <div class="cf" data-l="#ffffff" data-d="#282828"><i style="background:#ffffff"></i><span class="cf-n">选中块（raised）</span><span class="cf-h">#ffffff</span></div>
+            <div class="cf" data-l="#c7f242" data-d="#d9ff3a"><i style="background:#c7f242"></i><span class="cf-n">开关开启</span><span class="cf-h">#c7f242</span></div>
+            <div class="cf" data-l="#e6e6e6" data-d="#2e2e2e"><i style="background:#e6e6e6"></i><span class="cf-n">未填充轨道</span><span class="cf-h">#e6e6e6</span></div>
+            <div class="cf" data-l="#8ab007" data-d="#d9ff3a"><i style="background:#8ab007"></i><span class="cf-n">滑杆填充</span><span class="cf-h">#8ab007</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-group">
+        <h3>4. 表单</h3>
+        <div class="demo-split">
+          <div class="demo-left">
+            <p class="cap">输入框、只读字段、聚焦态</p>
+            <div class="row">
+              <div class="d-field">
+                <span class="d-label">输出文件名</span>
+                <input class="d-input" value="signature.dxf" />
+              </div>
+              <div class="d-field">
+                <span class="d-label">单位</span>
+                <div class="d-input" style="display:flex;align-items:center;color:var(--d-text-3);background:var(--d-panel-2)">DXF / DWG · 毫米</div>
+              </div>
+            </div>
+          </div>
+          <div class="demo-colors">
+            <div class="cf" data-l="#d6d6d6" data-d="#3d3d3d"><i style="background:#d6d6d6"></i><span class="cf-n">输入框描边</span><span class="cf-h">#d6d6d6</span></div>
+            <div class="cf" data-l="#8ab007" data-d="#d9ff3a"><i style="background:#8ab007"></i><span class="cf-n">聚焦描边</span><span class="cf-h">#8ab007</span></div>
+            <div class="cf" data-l="#f4f4f4" data-d="#1d1d1d"><i style="background:#f4f4f4"></i><span class="cf-n">只读字段底</span><span class="cf-h">#f4f4f4</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-group">
+        <h3>5. 卡片 / 工作流导航 / 画布</h3>
+        <div class="demo-split">
+          <div class="demo-left">
+            <p class="cap">选中项、完成对勾、点阵画布、进度条</p>
+            <div class="row" style="align-items:flex-start;gap:16px">
+              <div class="d-nav">
+                <button class="d-nav-item on">
+                  <span class="d-nav-icon">✦</span>
+                  图像清理
+                  <span class="d-nav-check">✓</span>
+                </button>
+                <button class="d-nav-item">
+                  <span class="d-nav-icon">✎</span>
+                  矢量化描摹
+                </button>
+                <button class="d-nav-item">
+                  <span class="d-nav-icon">⇩</span>
+                  导出 CAD
+                </button>
+              </div>
+              <div class="d-panel" style="flex:1;min-width:240px">
+                <div class="d-canvas">预览画布</div>
+                <div class="row" style="justify-content:space-between">
+                  <span class="d-sub">处理中 64%</span>
+                  <span class="d-sub">1.2 s</span>
+                </div>
+                <div class="d-progress"><i></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="demo-colors">
+            <div class="cf" data-l="#ececec" data-d="#2e2e2e"><i style="background:#ececec"></i><span class="cf-n">选中项底</span><span class="cf-h">#ececec</span></div>
+            <div class="cf" data-l="#dcdcdc" data-d="#3d3d3d"><i style="background:#dcdcdc"></i><span class="cf-n">选中项描边</span><span class="cf-h">#dcdcdc</span></div>
+            <div class="cf" data-l="#8ab007" data-d="#d9ff3a"><i style="background:#8ab007"></i><span class="cf-n">图标 / 对勾</span><span class="cf-h">#8ab007</span></div>
+            <div class="cf" data-l="#dddddd" data-d="#2c2c2c"><i style="background:#dddddd"></i><span class="cf-n">画布点阵</span><span class="cf-h">#dddddd</span></div>
+            <div class="cf" data-l="#c7f242" data-d="#d9ff3a"><i style="background:#c7f242"></i><span class="cf-n">进度条</span><span class="cf-h">#c7f242</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-group">
+        <h3>6. 提示与列表</h3>
+        <div class="demo-split">
+          <div class="demo-left">
+            <p class="cap">信息条、警告、危险、表格行</p>
+            <div class="stack">
+              <div class="d-notice">参数变化会自动刷新预览，可在设置中关闭。</div>
+              <div class="d-notice warn">当前导出结果已过期，请重新生成矢量路径。</div>
+              <div class="d-notice danger">未找到可用的轮廓，请调低阈值后重试。</div>
+              <table class="d-table">
+                <thead><tr><th>步骤</th><th>状态</th><th>耗时</th></tr></thead>
+                <tbody>
+                  <tr><td>图像清理</td><td style="color:var(--d-accent-ink)">完成</td><td>0.4 s</td></tr>
+                  <tr><td>矢量化描摹</td><td>进行中</td><td>0.8 s</td></tr>
+                  <tr><td>导出 CAD</td><td style="color:var(--d-text-3)">等待</td><td>—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="demo-colors">
+            <div class="cf" data-l="#f4f4f4" data-d="#1d1d1d"><i style="background:#f4f4f4"></i><span class="cf-n">信息条底</span><span class="cf-h">#f4f4f4</span></div>
+            <div class="cf" data-l="#e8e8e8" data-d="#333333"><i style="background:#e8e8e8"></i><span class="cf-n">描边</span><span class="cf-h">#e8e8e8</span></div>
+            <div class="cf" data-l="#fff7ed" data-d="#2a2113"><i style="background:#fff7ed"></i><span class="cf-n">警告底</span><span class="cf-h">#fff7ed</span></div>
+            <div class="cf" data-l="#b45309" data-d="#fbbf24"><i style="background:#b45309"></i><span class="cf-n">警告文字</span><span class="cf-h">#b45309</span></div>
+            <div class="cf" data-l="#fef2f2" data-d="#2b1717"><i style="background:#fef2f2"></i><span class="cf-n">危险底</span><span class="cf-h">#fef2f2</span></div>
+            <div class="cf" data-l="#dc2626" data-d="#f87171"><i style="background:#dc2626"></i><span class="cf-n">危险文字</span><span class="cf-h">#dc2626</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="hint">深色模式下对应值：背景 #070707、面板 #121212、次级块 #1d1d1d、强调 #d9ff3a、前景 #070707、描边 #333333。</p>
+  </section>
+
+  <!-- ============================ 标题设计 ============================ -->
+  <section class="view" id="view-title" hidden>
+    <h2 style="margin-top:22px">标题设计</h2>
+    <p class="desc">自绘标题栏（Tauri 关闭系统装饰，<code>decorations: false</code>）的 1:1 还原：左侧 Logo + 产品名，右侧语言选择、主题切换、设置、分隔线与三个窗口按钮。右侧列出该模式的实际色号，点击复制。</p>
+
+    <div class="frames">
+      <div class="vsplit">
+        <div class="tb" data-tb="light">
+          <div class="tb-brand">
+            <svg width="22" height="22" viewBox="0 0 1024 1024" aria-hidden="true">
+              <defs>
+                <linearGradient id="tb-logo-a" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#e2ff7a" />
+                  <stop offset="0.55" stop-color="#c7f242" />
+                  <stop offset="1" stop-color="#a8d92b" />
+                </linearGradient>
+              </defs>
+              <g transform="translate(30.7 30.7) scale(2.2638)">
+                <path d="M413.07,272.44l-122.68-212.5c-24.81-42.96-79.73-57.68-122.69-32.88-13.65,7.88-24.99,19.22-32.88,32.88L12.14,272.44c-24.8,42.95-10.09,97.88,32.87,122.68,13.66,7.89,29.14,12.04,44.91,12.04h245.37c49.6,0,89.82-40.22,89.82-89.82,0-15.76-4.15-31.25-12.04-44.9ZM282.92,303.31c0-15.5,12.57-28.07,28.07-28.07s28.06,12.57,28.06,28.07-12.56,28.07-28.06,28.07-28.07-12.57-28.07-28.07Z" fill="url(#tb-logo-a)" />
+                <path d="M74 300 C 90 270, 106 240, 128 240 C 150 240, 158 282, 182 282 C 208 282, 215 172, 250 172 C 282 172, 305 222, 320 252" transform="translate(33.55 26.4) scale(0.85)" fill="none" stroke="#111111" stroke-width="35.3" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            </svg>
+            <span class="tb-name">Curio LineTrace</span>
+          </div>
+          <div class="tb-actions">
+            <button class="tb-lang" type="button" title="语言">
+              <svg class="ic" width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3c2.6 3.2 2.6 14.8 0 18" /><path d="M12 3c-2.6 3.2-2.6 14.8 0 18" /></svg>
+              <span class="tb-lang-label">简体中文</span>
+              <svg class="ic" width="12" height="12" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+            </button>
+            <button class="tb-icon" type="button" title="切换主题">
+              <svg class="ic" width="16" height="16" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z" /></svg>
+            </button>
+            <button class="tb-icon" type="button" title="设置">
+              <svg class="ic" width="16" height="16" viewBox="0 0 24 24"><path d="M10.13 2.58L13.87 2.58L14.75 5.35L17.33 4.02L19.98 6.67L18.65 9.24L21.42 10.13L21.42 13.87L18.65 14.75L19.98 17.33L17.33 19.98L14.76 18.65L13.87 21.42L10.13 21.42L9.25 18.65L6.67 19.98L4.02 17.33L5.35 14.76L2.58 13.87L2.58 10.13L5.35 9.25L4.02 6.67L6.67 4.02L9.24 5.35Z" /><circle cx="12" cy="12" r="3" /></svg>
+            </button>
+            <span class="tb-sep"></span>
+            <div class="tb-wins">
+              <button class="tb-win" type="button" title="最小化">
+                <svg class="ic" width="14" height="14" viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+              </button>
+              <button class="tb-win" type="button" title="最大化">
+                <svg class="ic" width="11" height="11" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5" /></svg>
+              </button>
+              <button class="tb-win close" type="button" title="关闭">
+                <svg class="ic" width="14" height="14" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="vlist">
+          <div class="vhead">浅色模式</div>
+          <div class="vc" data-copy="#ffffff"><i style="background:#ffffff"></i><span class="vc-n">标题栏底</span><span class="vc-h">#ffffff</span></div>
+          <div class="vc" data-copy="#e8e8e8"><i style="background:#e8e8e8"></i><span class="vc-n">底部分隔线</span><span class="vc-h">#e8e8e8</span></div>
+          <div class="vc" data-copy="#111111"><i style="background:#111111"></i><span class="vc-n">品牌名</span><span class="vc-h">#111111</span></div>
+          <div class="vc" data-copy="#fafafa"><i style="background:#fafafa"></i><span class="vc-n">语言按钮底</span><span class="vc-h">#fafafa</span></div>
+          <div class="vc" data-copy="#e8e8e8"><i style="background:#e8e8e8"></i><span class="vc-n">语言按钮描边</span><span class="vc-h">#e8e8e8</span></div>
+          <div class="vc" data-copy="#555555"><i style="background:#555555"></i><span class="vc-n">次级图标 / 文字</span><span class="vc-h">#555555</span></div>
+          <div class="vc" data-copy="#f0f0f0"><i style="background:#f0f0f0"></i><span class="vc-n">图标悬停底</span><span class="vc-h">#f0f0f0</span></div>
+          <div class="vc" data-copy="#e5484d"><i style="background:#e5484d"></i><span class="vc-n">关闭悬停底</span><span class="vc-h">#e5484d</span></div>
+          <div class="vc" data-copy="#ffffff"><i style="background:#ffffff"></i><span class="vc-n">关闭悬停图标</span><span class="vc-h">#ffffff</span></div>
+        </div>
+      </div>
+
+      <div class="vsplit">
+        <div class="tb" data-tb="dark">
+          <div class="tb-brand">
+            <svg width="22" height="22" viewBox="0 0 1024 1024" aria-hidden="true">
+              <defs>
+                <linearGradient id="tb-logo-b" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#e2ff7a" />
+                  <stop offset="0.55" stop-color="#c7f242" />
+                  <stop offset="1" stop-color="#a8d92b" />
+                </linearGradient>
+              </defs>
+              <g transform="translate(30.7 30.7) scale(2.2638)">
+                <path d="M413.07,272.44l-122.68-212.5c-24.81-42.96-79.73-57.68-122.69-32.88-13.65,7.88-24.99,19.22-32.88,32.88L12.14,272.44c-24.8,42.95-10.09,97.88,32.87,122.68,13.66,7.89,29.14,12.04,44.91,12.04h245.37c49.6,0,89.82-40.22,89.82-89.82,0-15.76-4.15-31.25-12.04-44.9ZM282.92,303.31c0-15.5,12.57-28.07,28.07-28.07s28.06,12.57,28.06,28.07-12.56,28.07-28.06,28.07-28.07-12.57-28.07-28.07Z" fill="url(#tb-logo-b)" />
+                <path d="M74 300 C 90 270, 106 240, 128 240 C 150 240, 158 282, 182 282 C 208 282, 215 172, 250 172 C 282 172, 305 222, 320 252" transform="translate(33.55 26.4) scale(0.85)" fill="none" stroke="#111111" stroke-width="35.3" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            </svg>
+            <span class="tb-name">Curio LineTrace</span>
+          </div>
+          <div class="tb-actions">
+            <button class="tb-lang" type="button" title="语言">
+              <svg class="ic" width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3c2.6 3.2 2.6 14.8 0 18" /><path d="M12 3c-2.6 3.2-2.6 14.8 0 18" /></svg>
+              <span class="tb-lang-label">简体中文</span>
+              <svg class="ic" width="12" height="12" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+            </button>
+            <button class="tb-icon" type="button" title="切换主题">
+              <svg class="ic" width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" /></svg>
+            </button>
+            <button class="tb-icon" type="button" title="设置">
+              <svg class="ic" width="16" height="16" viewBox="0 0 24 24"><path d="M10.13 2.58L13.87 2.58L14.75 5.35L17.33 4.02L19.98 6.67L18.65 9.24L21.42 10.13L21.42 13.87L18.65 14.75L19.98 17.33L17.33 19.98L14.76 18.65L13.87 21.42L10.13 21.42L9.25 18.65L6.67 19.98L4.02 17.33L5.35 14.76L2.58 13.87L2.58 10.13L5.35 9.25L4.02 6.67L6.67 4.02L9.24 5.35Z" /><circle cx="12" cy="12" r="3" /></svg>
+            </button>
+            <span class="tb-sep"></span>
+            <div class="tb-wins">
+              <button class="tb-win" type="button" title="最小化">
+                <svg class="ic" width="14" height="14" viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+              </button>
+              <button class="tb-win" type="button" title="最大化">
+                <svg class="ic" width="11" height="11" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5" /></svg>
+              </button>
+              <button class="tb-win close" type="button" title="关闭">
+                <svg class="ic" width="14" height="14" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="vlist">
+          <div class="vhead">深色模式</div>
+          <div class="vc" data-copy="#070707"><i style="background:#070707"></i><span class="vc-n">标题栏底</span><span class="vc-h">#070707</span></div>
+          <div class="vc" data-copy="#333333"><i style="background:#333333"></i><span class="vc-n">底部分隔线</span><span class="vc-h">#333333</span></div>
+          <div class="vc" data-copy="#f5f5f5"><i style="background:#f5f5f5"></i><span class="vc-n">品牌名</span><span class="vc-h">#f5f5f5</span></div>
+          <div class="vc" data-copy="#121212"><i style="background:#121212"></i><span class="vc-n">语言按钮底</span><span class="vc-h">#121212</span></div>
+          <div class="vc" data-copy="#333333"><i style="background:#333333"></i><span class="vc-n">语言按钮描边</span><span class="vc-h">#333333</span></div>
+          <div class="vc" data-copy="#b8b8b8"><i style="background:#b8b8b8"></i><span class="vc-n">次级图标 / 文字</span><span class="vc-h">#b8b8b8</span></div>
+          <div class="vc" data-copy="#282828"><i style="background:#282828"></i><span class="vc-n">图标悬停底</span><span class="vc-h">#282828</span></div>
+          <div class="vc" data-copy="#e5484d"><i style="background:#e5484d"></i><span class="vc-n">关闭悬停底</span><span class="vc-h">#e5484d</span></div>
+          <div class="vc" data-copy="#ffffff"><i style="background:#ffffff"></i><span class="vc-n">关闭悬停图标</span><span class="vc-h">#ffffff</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>语言下拉面板</h2>
+      <p class="desc">点击语言按钮展开的下拉面板：最小宽 148px、内边距 5px、项高 30px，当前语言用中性灰底 + 绿色文字与勾选。</p>
+
+      <div class="frames">
+        <div class="vsplit">
+          <div class="tbstage" data-tb="light">
+            <div class="tbmenu">
+              <button class="tb-lang is-open" type="button">
+                <svg class="ic" width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3c2.6 3.2 2.6 14.8 0 18" /><path d="M12 3c-2.6 3.2-2.6 14.8 0 18" /></svg>
+                <span class="tb-lang-label">简体中文</span>
+                <svg class="ic chev" width="12" height="12" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+              </button>
+              <div class="tb-menu">
+                <div class="tb-opt active"><span>简体中文</span><svg class="ic" width="13" height="13" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" /></svg></div>
+                <div class="tb-opt"><span>English</span></div>
+                <div class="tb-opt"><span>日本語</span></div>
+                <div class="tb-opt"><span>繁體中文</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="vlist">
+            <div class="vhead">浅色模式</div>
+            <div class="vc" data-copy="#fafafa"><i style="background:#fafafa"></i><span class="vc-n">菜单底</span><span class="vc-h">#fafafa</span></div>
+            <div class="vc" data-copy="#e8e8e8"><i style="background:#e8e8e8"></i><span class="vc-n">菜单描边</span><span class="vc-h">#e8e8e8</span></div>
+            <div class="vc" data-copy="#555555"><i style="background:#555555"></i><span class="vc-n">选项文字</span><span class="vc-h">#555555</span></div>
+            <div class="vc" data-copy="#f0f0f0"><i style="background:#f0f0f0"></i><span class="vc-n">选项悬停底</span><span class="vc-h">#f0f0f0</span></div>
+            <div class="vc" data-copy="#ececec"><i style="background:#ececec"></i><span class="vc-n">当前项底</span><span class="vc-h">#ececec</span></div>
+            <div class="vc" data-copy="#8ab007"><i style="background:#8ab007"></i><span class="vc-n">当前项文字 / 勾选</span><span class="vc-h">#8ab007</span></div>
+          </div>
+        </div>
+
+        <div class="vsplit">
+          <div class="tbstage" data-tb="dark">
+            <div class="tbmenu">
+              <button class="tb-lang is-open" type="button">
+                <svg class="ic" width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3c2.6 3.2 2.6 14.8 0 18" /><path d="M12 3c-2.6 3.2-2.6 14.8 0 18" /></svg>
+                <span class="tb-lang-label">简体中文</span>
+                <svg class="ic chev" width="12" height="12" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+              </button>
+              <div class="tb-menu">
+                <div class="tb-opt active"><span>简体中文</span><svg class="ic" width="13" height="13" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" /></svg></div>
+                <div class="tb-opt"><span>English</span></div>
+                <div class="tb-opt"><span>日本語</span></div>
+                <div class="tb-opt"><span>繁體中文</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="vlist">
+            <div class="vhead">深色模式</div>
+            <div class="vc" data-copy="#121212"><i style="background:#121212"></i><span class="vc-n">菜单底</span><span class="vc-h">#121212</span></div>
+            <div class="vc" data-copy="#333333"><i style="background:#333333"></i><span class="vc-n">菜单描边</span><span class="vc-h">#333333</span></div>
+            <div class="vc" data-copy="#b8b8b8"><i style="background:#b8b8b8"></i><span class="vc-n">选项文字</span><span class="vc-h">#b8b8b8</span></div>
+            <div class="vc" data-copy="#282828"><i style="background:#282828"></i><span class="vc-n">选项悬停底</span><span class="vc-h">#282828</span></div>
+            <div class="vc" data-copy="#2e2e2e"><i style="background:#2e2e2e"></i><span class="vc-n">当前项底</span><span class="vc-h">#2e2e2e</span></div>
+            <div class="vc" data-copy="#d9ff3a"><i style="background:#d9ff3a"></i><span class="vc-n">当前项文字 / 勾选</span><span class="vc-h">#d9ff3a</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>结构与尺寸</h2>
+      <p class="desc">全部数值来自 <code>src/styles.css</code> 的 <code>.titlebar</code> 一组规则，可直接照抄到其他项目。</p>
+      <table>
+        <thead><tr><th>元素</th><th>尺寸 / 数值</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>标题栏</td><td>高 46px（flex: 0 0 46px）</td><td>底部分隔线 1px，左侧内边距 14px、右侧 10px，块间距 10px</td></tr>
+          <tr><td>品牌块</td><td>Logo 22×22（圆角 7px）+ 名称 14px / 650</td><td>两者间距 8px；Logo 使用绿色渐变 + 深色笔迹</td></tr>
+          <tr><td>动作区</td><td>右对齐，间距 3px</td><td>语言 → 主题 → 设置 → 分隔线 → 窗口按钮</td></tr>
+          <tr><td>语言按钮</td><td>高 28px，内边距 0 8px 0 9px，圆角 8px</td><td>字号 12px，地球图标 14px、chevron 12px，间距 6px；悬停换底色</td></tr>
+          <tr><td>图标按钮</td><td>30×28，圆角 7px</td><td>16px 图标，悬停底色 + 变为主文字色</td></tr>
+          <tr><td>分隔线</td><td>1×18px</td><td>两侧外边距 3px，颜色同底部分隔线</td></tr>
+          <tr><td>窗口按钮</td><td>36×28，圆角 6px</td><td>最小化 / 最大化 / 关闭，图标 14 / 11 / 14px；关闭悬停为红底白图标</td></tr>
+          <tr><td>拖拽区域</td><td>整条标题栏（排除右侧动作区）</td><td>在 <code>onMouseDown</code> 里显式调用 <code>startDragging()</code>，不要只依赖 <code>data-tauri-drag-region</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="block">
+      <h2>交互与实现要点</h2>
+      <ul class="notes">
+        <li>窗口关闭系统装饰（<code>decorations: false</code>），标题栏即窗口顶部，圆角为 0。</li>
+        <li>双击标题栏切换最大化；三个窗口按钮分别调用 minimize / toggleMaximize / close。</li>
+        <li>不要只用 <code>data-tauri-drag-region</code>：调用 <code>toggleMaximize()</code> 后，WebView2 的命中区域不会立刻刷新，标题栏会拖不动，必须缩放窗口才恢复。改为在 <code>onMouseDown</code> 里显式调用 <code>startDragging()</code>（<code>event.detail ≥ 2</code> 时走 <code>toggleMaximize()</code>）即可彻底规避。</li>
+        <li>主题按钮图标跟当前主题相反：浅色显示月亮（点击切深色），深色显示太阳。</li>
+        <li>语言下拉：最小宽 148px、圆角 10px、<code>var(--shadow)</code> 阴影、项高 30px，当前项用中性灰底 + 绿色勾选。</li>
+        <li>所有图标为 2px 描边的线性图标（原程序用 lucide，此处用等价内联 SVG，可直接替换成自己的图标库）。</li>
+        <li>图标按钮与窗口按钮的悬停反馈只改底色与文字色，不做位移动画，保持桌面端稳定感。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================ 视频配色 ============================ -->
+  <section class="view" id="view-video" hidden>
+    <h2 style="margin-top:22px">视频配色</h2>
+    <p class="desc">为录屏、演示视频与片头片尾准备的两套配色。同样遵循「一个亮绿 + 一个强调绿 + 全灰度背景」，只把明度调整到更适合视频压缩与投影的区间。左侧为画面示意，右侧列出该套配色，点击复制色号。</p>
+
+    <div class="frames">
+      <div class="vsplit">
+        <div class="frame frame-dark">
+          <span class="time">00:00:12:08</span>
+          <div class="kicker">Curio LineTrace</div>
+          <h3 class="title">手写签名，<em>转成可编辑的 CAD 线条</em></h3>
+          <p class="line">本地处理 · 单线 / 轮廓双模式 · 直接导出 DXF / DWG</p>
+          <div class="bare"></div>
+        </div>
+        <div class="vlist">
+          <div class="vhead">深色视频</div>
+          <div class="vc" data-copy="#0e0e0e"><i style="background:#0e0e0e"></i><span class="vc-n">画面底</span><span class="vc-h">#0e0e0e</span></div>
+          <div class="vc" data-copy="#1a1a1a"><i style="background:#1a1a1a"></i><span class="vc-n">块面 / 字幕底</span><span class="vc-h">#1a1a1a</span></div>
+          <div class="vc" data-copy="#d9ff3a"><i style="background:#d9ff3a"></i><span class="vc-n">主强调</span><span class="vc-h">#d9ff3a</span></div>
+          <div class="vc" data-copy="#e6ff6b"><i style="background:#e6ff6b"></i><span class="vc-n">次高光</span><span class="vc-h">#e6ff6b</span></div>
+          <div class="vc" data-copy="#8ab007"><i style="background:#8ab007"></i><span class="vc-n">弱强调</span><span class="vc-h">#8ab007</span></div>
+          <div class="vc" data-copy="#f5f5f5"><i style="background:#f5f5f5"></i><span class="vc-n">主文字</span><span class="vc-h">#f5f5f5</span></div>
+          <div class="vc" data-copy="#b8b8b8"><i style="background:#b8b8b8"></i><span class="vc-n">次文字</span><span class="vc-h">#b8b8b8</span></div>
+          <div class="vc" data-copy="#303030"><i style="background:#303030"></i><span class="vc-n">描边 / 网格</span><span class="vc-h">#303030</span></div>
+        </div>
+      </div>
+
+      <div class="vsplit">
+        <div class="frame frame-light">
+          <span class="time">00:00:12:08</span>
+          <div class="kicker">Curio LineTrace</div>
+          <h3 class="title">手写签名，<em>转成可编辑的 CAD 线条</em></h3>
+          <p class="line">本地处理 · 单线 / 轮廓双模式 · 直接导出 DXF / DWG</p>
+          <div class="bare"></div>
+        </div>
+        <div class="vlist">
+          <div class="vhead">浅色视频</div>
+          <div class="vc" data-copy="#fafafa"><i style="background:#fafafa"></i><span class="vc-n">画面底</span><span class="vc-h">#fafafa</span></div>
+          <div class="vc" data-copy="#ffffff"><i style="background:#ffffff"></i><span class="vc-n">块面 / 字幕底</span><span class="vc-h">#ffffff</span></div>
+          <div class="vc" data-copy="#c7f242"><i style="background:#c7f242"></i><span class="vc-n">高亮块</span><span class="vc-h">#c7f242</span></div>
+          <div class="vc" data-copy="#8ab007"><i style="background:#8ab007"></i><span class="vc-n">主强调</span><span class="vc-h">#8ab007</span></div>
+          <div class="vc" data-copy="#b9e32f"><i style="background:#b9e32f"></i><span class="vc-n">亮绿点</span><span class="vc-h">#b9e32f</span></div>
+          <div class="vc" data-copy="#111111"><i style="background:#111111"></i><span class="vc-n">主文字</span><span class="vc-h">#111111</span></div>
+          <div class="vc" data-copy="#555555"><i style="background:#555555"></i><span class="vc-n">次文字</span><span class="vc-h">#555555</span></div>
+          <div class="vc" data-copy="#e8e8e8"><i style="background:#e8e8e8"></i><span class="vc-n">描边 / 网格</span><span class="vc-h">#e8e8e8</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>视频用色约定</h2>
+      <table>
+        <thead><tr><th>用途</th><th>深色视频</th><th>浅色视频</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>画面底色</td><td class="cell-hex" data-copy="#0e0e0e">#0e0e0e</td><td class="cell-hex" data-copy="#fafafa">#fafafa</td><td>不用纯黑纯白，留出压缩余量</td></tr>
+          <tr><td>块面 / 字幕底</td><td class="cell-hex" data-copy="#1a1a1a">#1a1a1a</td><td class="cell-hex" data-copy="#ffffff">#ffffff</td><td>字幕、图卡、图表底板</td></tr>
+          <tr><td>主强调（标题、关键线条）</td><td class="cell-hex" data-copy="#d9ff3a">#d9ff3a</td><td class="cell-hex" data-copy="#8ab007">#8ab007</td><td>每帧只出现一处，面积不超过 10%</td></tr>
+          <tr><td>次高光（描边、下划线、图标）</td><td class="cell-hex" data-copy="#e6ff6b">#e6ff6b</td><td class="cell-hex" data-copy="#c7f242">#c7f242</td><td>与主强调同色相，明度错开</td></tr>
+          <tr><td>弱强调（小图标、辅助线）</td><td class="cell-hex" data-copy="#8ab007">#8ab007</td><td class="cell-hex" data-copy="#b9e32f">#b9e32f</td><td>信息密度高时降一档</td></tr>
+          <tr><td>主文字</td><td class="cell-hex" data-copy="#f5f5f5">#f5f5f5</td><td class="cell-hex" data-copy="#111111">#111111</td><td>标题与关键信息</td></tr>
+          <tr><td>次文字</td><td class="cell-hex" data-copy="#b8b8b8">#b8b8b8</td><td class="cell-hex" data-copy="#555555">#555555</td><td>说明、时间码、元信息</td></tr>
+          <tr><td>描边 / 网格</td><td class="cell-hex" data-copy="#303030">#303030</td><td class="cell-hex" data-copy="#e8e8e8">#e8e8e8</td><td>分隔线、框图、安全框参考</td></tr>
+        </tbody>
+      </table>
+      <ul class="notes">
+        <li>视频里绿色面积要克制：一帧只留一个视觉焦点，其余用灰阶承载信息。</li>
+        <li>深色视频的主强调用 <code data-copy="#d9ff3a">#d9ff3a</code>，不要用 #c7f242，后者在暗场里偏脏。</li>
+        <li>浅色视频优先用 <code data-copy="#8ab007">#8ab007</code> 作文字与线条，<code data-copy="#c7f242">#c7f242</code> 只做色块底。</li>
+        <li>投影 / 会议屏场景整体提高一档明度：深色底用 #1a1a1a，浅色底用 #ffffff。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>Curio · 品牌配色规范 · 与 src/styles.css 变量保持同步</footer>
+</div>
+<div id="toast">已复制</div>
+
+<script>
+  const toast = document.getElementById("toast");
+  let timer = null;
+
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add("show");
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove("show"), 1200);
+  }
+
+  function fallback(text, done) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    try {
+      document.execCommand("copy");
+      done();
+    } catch (err) {
+      showToast("复制失败，请手动选择色号");
+    }
+    document.body.removeChild(area);
+  }
+
+  function copy(text) {
+    const done = () => showToast("已复制 " + text);
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, () => fallback(text, done));
+    } else {
+      fallback(text, done);
+    }
+  }
+
+  function applyDemoTheme(theme) {
+    const demo = document.getElementById("demo");
+    demo.setAttribute("data-theme", theme);
+    demo.querySelectorAll(".cf").forEach((row) => {
+      const hex = theme === "dark" ? row.dataset.d : row.dataset.l;
+      if (!hex) return;
+      row.setAttribute("data-copy", hex);
+      const sw = row.querySelector("i");
+      if (sw) sw.style.background = hex;
+      const cell = row.querySelector(".cf-h");
+      if (cell) cell.textContent = hex;
+    });
+  }
+
+  applyDemoTheme("light");
+
+  document.addEventListener("click", (event) => {
+    const viewBtn = event.target.closest("[data-view]");
+    if (viewBtn) {
+      document.querySelectorAll("[data-view]").forEach((btn) => {
+        btn.classList.toggle("is-active", btn === viewBtn);
+      });
+      document.querySelectorAll("section.view").forEach((view) => {
+        view.hidden = view.id !== viewBtn.getAttribute("data-view");
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    const pageBtn = event.target.closest("[data-page-theme]");
+    if (pageBtn) {
+      const theme = pageBtn.getAttribute("data-page-theme");
+      if (theme === "dark") {
+        document.documentElement.setAttribute("data-page", "dark");
+      } else {
+        document.documentElement.removeAttribute("data-page");
+      }
+      document.querySelectorAll("[data-page-theme]").forEach((btn) => {
+        btn.classList.toggle("is-active", btn === pageBtn);
+      });
+      return;
+    }
+
+    const themeBtn = event.target.closest("[data-demo-theme]");
+    if (themeBtn) {
+      applyDemoTheme(themeBtn.getAttribute("data-demo-theme"));
+      document.querySelectorAll("[data-demo-theme]").forEach((btn) => {
+        btn.classList.toggle("is-active", btn === themeBtn);
+      });
+      return;
+    }
+
+    const copyTarget = event.target.closest("[data-copy]");
+    if (copyTarget) copy(copyTarget.getAttribute("data-copy"));
+  });
+</script>
+</body>
+</html>
