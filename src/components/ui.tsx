@@ -23,7 +23,7 @@ export function Logo({ size = 24 }: { size?: number }) {
       <defs>
         <linearGradient id="curio-logo-bg" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#e2ff7a" />
-          <stop offset="0.55" stopColor="#c7f242" />
+          <stop offset="0.55" stopColor="#c7f222" />
           <stop offset="1" stopColor="#a8d92b" />
         </linearGradient>
       </defs>
