@@ -11,12 +11,12 @@
   --text: #111111;
   --text-2: #555555;
   --text-3: #8a8a8a;
-  --accent: #c7f242;
-  --accent-strong: #8ab007;
-  --accent-text: #8ab007;
-  --accent-icon: #8ab007;
+  --accent: #c7f222;
+  --accent-strong: #8ab000;
+  --accent-text: #8ab000;
+  --accent-icon: #8ab000;
   --accent-fg: #111111;
-  --accent-hover: #b9e32f;
+  --accent-hover: #b9e333;
   --accent-soft: #ececec;
   --accent-border: #dcdcdc;
   --track: #e6e6e6;
@@ -27,13 +27,16 @@
   --chip-bg: rgba(250, 250, 250, 0.86);
   --overlay: rgba(255, 255, 255, 0.7);
   --scrim: rgba(17, 17, 17, 0.44);
-  --success: #8ab007;
-  --warning: #b45309;
-  --warning-soft: #fff7ed;
-  --warning-border: #fed7aa;
+  --success: #8ab000;
+  --warning: #ad9100;
+  --warning-soft: #fffae2;
+  --warning-border: #f2e111;
   --danger: #dc2626;
   --danger-soft: #fef2f2;
   --danger-border: #fecaca;
+  --danger-solid: #dc2626;
+  --danger-solid-hover: #b91c1c;
+  --danger-solid-fg: #ffffff;
   --shadow-xs: 0 1px 2px rgba(20, 20, 30, 0.035);
   --shadow-sm: 0 1px 3px rgba(20, 20, 30, 0.04);
   --shadow: 0 12px 32px rgba(20, 20, 30, 0.1);
@@ -53,12 +56,12 @@
   --text: #f5f5f5;
   --text-2: #b8b8b8;
   --text-3: #7e7e7e;
-  --accent: #d9ff3a;
-  --accent-strong: #d9ff3a;
-  --accent-text: #d9ff3a;
-  --accent-icon: #d9ff3a;
-  --accent-fg: #070707;
-  --accent-hover: #e6ff6b;
+  --accent: #d9ff33;
+  --accent-strong: #d9ff33;
+  --accent-text: #d9ff33;
+  --accent-icon: #d9ff33;
+  --accent-fg: #111111;
+  --accent-hover: #e6ff66;
   --accent-soft: #2e2e2e;
   --accent-border: #3d3d3d;
   --track: #2e2e2e;
@@ -69,13 +72,16 @@
   --chip-bg: rgba(18, 18, 18, 0.82);
   --overlay: rgba(7, 7, 7, 0.66);
   --scrim: rgba(0, 0, 0, 0.62);
-  --success: #d9ff3a;
-  --warning: #fbbf24;
-  --warning-soft: #2a2113;
-  --warning-border: #4d3a17;
+  --success: #d9ff33;
+  --warning: #fed201;
+  --warning-soft: #2e2500;
+  --warning-border: #6c5700;
   --danger: #f87171;
   --danger-soft: #2b1717;
   --danger-border: #4d2323;
+  --danger-solid: #ef4444;
+  --danger-solid-hover: #f87171;
+  --danger-solid-fg: #070707;
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.32);
   --shadow: 0 14px 36px rgba(0, 0, 0, 0.46);
@@ -755,15 +761,15 @@ select {
 }
 
 .fit-btn-danger {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--accent-fg);
+  border-color: var(--danger-solid);
+  background: var(--danger-solid);
+  color: var(--danger-solid-fg);
 }
 
-.fit-btn-danger:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
-  color: var(--accent-fg);
+.fit-btn-danger:hover:not(:disabled) {
+  background: var(--danger-solid-hover);
+  border-color: var(--danger-solid-hover);
+  color: var(--danger-solid-fg);
 }
 
 .fit-btn-danger:disabled {
@@ -1498,13 +1504,14 @@ input[type="range"]:disabled {
 
 .segment-thumb {
   position: absolute;
-  top: 3px;
-  bottom: 3px;
+  top: 50%;
   left: 3px;
+  height: 30px;
   width: calc(
     (100% - 6px - 2px * (var(--seg-count) - 1)) / var(--seg-count)
   );
-  transform: translateX(calc(var(--seg-index) * (100% + 2px)));
+  transform: translateY(-50%)
+    translateX(calc(var(--seg-index) * (100% + 2px)));
   background: var(--raised);
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -1544,6 +1551,10 @@ input[type="range"]:disabled {
 .segmented-lg .segment {
   height: 36px;
   font-size: 12px;
+}
+
+.segmented-lg .segment-thumb {
+  height: 36px;
 }
 
 .seg-with-icon {
@@ -1693,6 +1704,7 @@ input[type="range"]:disabled {
 
 .number-field {
   flex: 1;
+  min-width: 0;
   height: 31px;
   display: flex;
   align-items: center;
@@ -1729,6 +1741,7 @@ input[type="range"]:disabled {
 
 .read-only-field {
   flex: 1;
+  min-width: 0;
   height: 31px;
   display: flex;
   align-items: center;

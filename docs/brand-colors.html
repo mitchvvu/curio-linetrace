@@ -14,8 +14,8 @@
     --text: #111111;
     --text-2: #555555;
     --text-3: #8a8a8a;
-    --accent: #c7f242;
-    --accent-ink: #8ab007;
+    --accent: #c7f222;
+    --accent-ink: #8ab000;
     --accent-soft: #ececec;
   }
   :root[data-page="dark"] {
@@ -27,8 +27,8 @@
     --text: #f5f5f5;
     --text-2: #b8b8b8;
     --text-3: #7e7e7e;
-    --accent: #d9ff3a;
-    --accent-ink: #d9ff3a;
+    --accent: #d9ff33;
+    --accent-ink: #d9ff33;
     --accent-soft: #2e2e2e;
   }
   * { box-sizing: border-box; }
@@ -153,9 +153,9 @@
     --d-text: #111111;
     --d-text-2: #555555;
     --d-text-3: #8a8a8a;
-    --d-accent: #c7f242;
-    --d-accent-hover: #b9e32f;
-    --d-accent-ink: #8ab007;
+    --d-accent: #c7f222;
+    --d-accent-hover: #b9e333;
+    --d-accent-ink: #8ab000;
     --d-accent-fg: #111111;
     --d-accent-soft: #ececec;
     --d-accent-border: #dcdcdc;
@@ -164,9 +164,9 @@
     --d-raised: #ffffff;
     --d-canvas: #fafafa;
     --d-dot: #dddddd;
-    --d-warning: #b45309;
-    --d-warning-soft: #fff7ed;
-    --d-warning-border: #fed7aa;
+    --d-warning: #ad9100;
+    --d-warning-soft: #fffae2;
+    --d-warning-border: #f2e111;
     --d-danger: #dc2626;
     --d-danger-soft: #fef2f2;
     --d-danger-border: #fecaca;
@@ -187,10 +187,10 @@
     --d-text: #f5f5f5;
     --d-text-2: #b8b8b8;
     --d-text-3: #7e7e7e;
-    --d-accent: #d9ff3a;
-    --d-accent-hover: #e6ff6b;
-    --d-accent-ink: #d9ff3a;
-    --d-accent-fg: #070707;
+    --d-accent: #d9ff33;
+    --d-accent-hover: #e6ff66;
+    --d-accent-ink: #d9ff33;
+    --d-accent-fg: #111111;
     --d-accent-soft: #2e2e2e;
     --d-accent-border: #3d3d3d;
     --d-track: #2e2e2e;
@@ -198,9 +198,9 @@
     --d-raised: #282828;
     --d-canvas: #070707;
     --d-dot: #2c2c2c;
-    --d-warning: #fbbf24;
-    --d-warning-soft: #2a2113;
-    --d-warning-border: #4d3a17;
+    --d-warning: #fed201;
+    --d-warning-soft: #2e2500;
+    --d-warning-border: #6c5700;
     --d-danger: #f87171;
     --d-danger-soft: #2b1717;
     --d-danger-border: #4d2323;
@@ -515,7 +515,7 @@
     --t-hover: #f0f0f0;
     --t-soft: #ececec;
     --t-softborder: #dcdcdc;
-    --t-ink: #8ab007;
+    --t-ink: #8ab000;
     position: relative;
     padding: 22px 20px 172px;
     background: var(--t-bg);
@@ -532,7 +532,7 @@
     --t-hover: #282828;
     --t-soft: #2e2e2e;
     --t-softborder: #3d3d3d;
-    --t-ink: #d9ff3a;
+    --t-ink: #d9ff33;
   }
   .tbstage svg.ic { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .tbmenu { position: relative; width: 152px; }
@@ -574,17 +574,17 @@
     position: absolute; top: 18px; right: 20px; font-size: 11px;
     padding: 3px 8px; border-radius: 5px; font-variant-numeric: tabular-nums;
   }
-  .frame-dark .kicker { color: #8ab007; }
+  .frame-dark .kicker { color: #8ab000; }
   .frame-dark .title { color: #f5f5f5; }
-  .frame-dark .title em { font-style: normal; color: #d9ff3a; }
+  .frame-dark .title em { font-style: normal; color: #d9ff33; }
   .frame-dark .line { color: #b8b8b8; }
-  .frame-dark .bare { background: #d9ff3a; }
+  .frame-dark .bare { background: #d9ff33; }
   .frame-dark .time { color: #b8b8b8; border: 1px solid #303030; background: rgba(26,26,26,.8); }
-  .frame-light .kicker { color: #8ab007; }
+  .frame-light .kicker { color: #8ab000; }
   .frame-light .title { color: #111111; }
-  .frame-light .title em { font-style: normal; background: #c7f242; color: #111111; padding: 0 6px; border-radius: 4px; }
+  .frame-light .title em { font-style: normal; background: #c7f222; color: #111111; padding: 0 6px; border-radius: 4px; }
   .frame-light .line { color: #555555; }
-  .frame-light .bare { background: #8ab007; }
+  .frame-light .bare { background: #8ab000; }
   .frame-light .time { color: #555555; border: 1px solid #e8e8e8; background: rgba(255,255,255,.85); }
 
   #toast {
@@ -614,13 +614,13 @@
     <div class="meta">
       <span class="tag"><i class="dot"></i>绿色主题</span>
       <span class="tag">浅色 / 深色双主题</span>
-      <span class="tag">v0.5.1</span>
+      <span class="tag">v0.5.2</span>
       <span class="tag">中性面饱和度 = 0</span>
     </div>
     <nav class="tabs" id="tabs">
       <button class="tab is-active" data-view="view-palette">配色规范</button>
+      <button class="tab" data-view="view-title">标题示例</button>
       <button class="tab" data-view="view-demo">界面示例</button>
-      <button class="tab" data-view="view-title">标题设计</button>
       <button class="tab" data-view="view-video">视频配色</button>
     </nav>
   </header>
@@ -638,29 +638,29 @@
       <div class="group-label">浅色模式</div>
       <div class="grid">
         <div class="card">
-          <div class="chip" data-copy="#c7f242" style="background:#c7f242"><span>#c7f242</span></div>
+          <div class="chip" data-copy="#c7f222" style="background:#c7f222"><span>#c7f222</span></div>
           <div class="card-body">
             <div class="name">亮柠檬绿（填充）</div>
             <div class="var">--accent</div>
-            <div class="hsl">H 74.7° · S 87% · L 60%</div>
+            <div class="hsl">H 72.4° · S 89% · L 54%</div>
             <div class="use">主按钮底、开关开启轨道、拖拽虚线框、焦点描边</div>
           </div>
         </div>
         <div class="card">
-          <div class="chip" data-copy="#8ab007" style="background:#8ab007"><span>#8ab007</span></div>
+          <div class="chip" data-copy="#8ab000" style="background:#8ab000"><span>#8ab000</span></div>
           <div class="card-body">
             <div class="name">强调绿（线条）</div>
             <div class="var">--accent-text / --accent-icon / --accent-strong</div>
-            <div class="hsl">H 73.5° · S 92% · L 36%</div>
+            <div class="hsl">H 73.0° · S 100% · L 35%</div>
             <div class="use">绿色文字、图标、对勾、状态点、直方图、滑杆</div>
           </div>
         </div>
         <div class="card">
-          <div class="chip" data-copy="#b9e32f" style="background:#b9e32f"><span>#b9e32f</span></div>
+          <div class="chip" data-copy="#b9e333" style="background:#b9e333"><span>#b9e333</span></div>
           <div class="card-body">
             <div class="name">悬停绿</div>
             <div class="var">--accent-hover</div>
-            <div class="hsl">H 74.0° · S 76% · L 54%</div>
+            <div class="hsl">H 74.3° · S 76% · L 55%</div>
             <div class="use">仅主按钮 hover，同色相亮一档</div>
           </div>
         </div>
@@ -678,25 +678,25 @@
       <div class="group-label">深色模式</div>
       <div class="grid">
         <div class="card card-wide">
-          <div class="chip" data-copy="#d9ff3a" style="background:#d9ff3a"><span>#d9ff3a</span></div>
+          <div class="chip" data-copy="#d9ff33" style="background:#d9ff33"><span>#d9ff33</span></div>
           <div class="card-body">
             <div class="name">亮柠檬绿（唯一强调色）</div>
             <div class="var">--accent / --accent-text / --accent-icon</div>
-            <div class="hsl">H 71.6° · S 100% · L 61%</div>
+            <div class="hsl">H 71.2° · S 100% · L 60%</div>
             <div class="use">深色模式所有绿色强调共用此值</div>
           </div>
         </div>
         <div class="card">
-          <div class="chip" data-copy="#e6ff6b" style="background:#e6ff6b"><span>#e6ff6b</span></div>
+          <div class="chip" data-copy="#e6ff66" style="background:#e6ff66"><span>#e6ff66</span></div>
           <div class="card-body">
             <div class="name">悬停绿</div>
             <div class="var">--accent-hover</div>
-            <div class="hsl">H 70.1° · S 100% · L 71%</div>
+            <div class="hsl">H 69.8° · S 100% · L 70%</div>
             <div class="use">仅主按钮 hover</div>
           </div>
         </div>
         <div class="card">
-          <div class="chip" data-copy="#070707" style="background:#070707"><span class="on-dark">#070707</span></div>
+          <div class="chip" data-copy="#111111" style="background:#111111"><span class="on-dark">#111111</span></div>
           <div class="card-body">
             <div class="name">前景色</div>
             <div class="var">--accent-fg</div>
@@ -707,8 +707,8 @@
       </div>
 
       <ul class="notes">
-        <li>浅色：<code data-copy="#c7f242">#c7f242</code> → <code data-copy="#b9e32f">#b9e32f</code> → <code data-copy="#8ab007">#8ab007</code>，三段同色相（73°–75°）。</li>
-        <li>深色：<code data-copy="#d9ff3a">#d9ff3a</code> 一色承担全部强调，hover 用 <code data-copy="#e6ff6b">#e6ff6b</code>。</li>
+        <li>浅色：<code data-copy="#c7f222">#c7f222</code> → <code data-copy="#b9e333">#b9e333</code> → <code data-copy="#8ab000">#8ab000</code>，三段同色相（73°–75°）。</li>
+        <li>深色：<code data-copy="#d9ff33">#d9ff33</code> 一色承担全部强调，hover 用 <code data-copy="#e6ff66">#e6ff66</code>。</li>
         <li>实际只需记住 <strong>浅色一深一浅、深色一色两档</strong>，共 2 个色相档 + 1 个 hover 派生色。</li>
       </ul>
     </div>
@@ -828,13 +828,13 @@
       <table>
         <thead><tr><th>变量</th><th>浅色</th><th>深色</th><th>用途</th></tr></thead>
         <tbody>
-          <tr><td><code>--accent</code></td><td class="cell-hex" data-copy="#c7f242">#c7f242</td><td class="cell-hex" data-copy="#d9ff3a">#d9ff3a</td><td>主按钮、开关开启、拖拽虚线框、焦点描边</td></tr>
-          <tr><td><code>--accent-hover</code></td><td class="cell-hex" data-copy="#b9e32f">#b9e32f</td><td class="cell-hex" data-copy="#e6ff6b">#e6ff6b</td><td>主按钮悬停</td></tr>
-          <tr><td><code>--accent-strong</code></td><td class="cell-hex" data-copy="#8ab007">#8ab007</td><td class="cell-hex" data-copy="#d9ff3a">#d9ff3a</td><td>绿色文字（图层名、混合模式数值）</td></tr>
-          <tr><td><code>--accent-text</code></td><td class="cell-hex" data-copy="#8ab007">#8ab007</td><td class="cell-hex" data-copy="#d9ff3a">#d9ff3a</td><td>Divide、推荐值、步骤徽标、当前语言项</td></tr>
-          <tr><td><code>--accent-icon</code></td><td class="cell-hex" data-copy="#8ab007">#8ab007</td><td class="cell-hex" data-copy="#d9ff3a">#d9ff3a</td><td>图标、对勾底、状态点、直方图、滑杆填充与描边</td></tr>
-          <tr><td><code>--accent-fg</code></td><td class="cell-hex" data-copy="#111111">#111111</td><td class="cell-hex" data-copy="#070707">#070707</td><td>亮绿底上的文字 / 勾线</td></tr>
-          <tr><td><code>--success</code></td><td class="cell-hex" data-copy="#8ab007">#8ab007</td><td class="cell-hex" data-copy="#d9ff3a">#d9ff3a</td><td>与强调绿统一（引擎点、成功 Toast）</td></tr>
+          <tr><td><code>--accent</code></td><td class="cell-hex" data-copy="#c7f222">#c7f222</td><td class="cell-hex" data-copy="#d9ff33">#d9ff33</td><td>主按钮、开关开启、拖拽虚线框、焦点描边</td></tr>
+          <tr><td><code>--accent-hover</code></td><td class="cell-hex" data-copy="#b9e333">#b9e333</td><td class="cell-hex" data-copy="#e6ff66">#e6ff66</td><td>主按钮悬停</td></tr>
+          <tr><td><code>--accent-strong</code></td><td class="cell-hex" data-copy="#8ab000">#8ab000</td><td class="cell-hex" data-copy="#d9ff33">#d9ff33</td><td>绿色文字（图层名、混合模式数值）</td></tr>
+          <tr><td><code>--accent-text</code></td><td class="cell-hex" data-copy="#8ab000">#8ab000</td><td class="cell-hex" data-copy="#d9ff33">#d9ff33</td><td>Divide、推荐值、步骤徽标、当前语言项</td></tr>
+          <tr><td><code>--accent-icon</code></td><td class="cell-hex" data-copy="#8ab000">#8ab000</td><td class="cell-hex" data-copy="#d9ff33">#d9ff33</td><td>图标、对勾底、状态点、直方图、滑杆填充与描边</td></tr>
+          <tr><td><code>--accent-fg</code></td><td class="cell-hex" data-copy="#111111">#111111</td><td class="cell-hex" data-copy="#111111">#111111</td><td>亮绿底上的文字 / 勾线</td></tr>
+          <tr><td><code>--success</code></td><td class="cell-hex" data-copy="#8ab000">#8ab000</td><td class="cell-hex" data-copy="#d9ff33">#d9ff33</td><td>与强调绿统一（引擎点、成功 Toast）</td></tr>
         </tbody>
       </table>
     </div>
@@ -865,7 +865,7 @@
         </tbody>
       </table>
       <p class="hint">深色背景梯度：#070707 → #121212 → #1d1d1d → #282828 → #333333。半透明层：--chip-bg rgba(250,250,250,.86) / rgba(18,18,18,.82)；--overlay rgba(255,255,255,.7) / rgba(7,7,7,.66)；--scrim rgba(17,17,17,.44) / rgba(0,0,0,.62)。</p>
-      <p class="hint">功能语义色不属于绿色体系，仅用于提示：--warning #b45309 / #fbbf24，--danger #dc2626 / #f87171。</p>
+      <p class="hint">功能语义色不属于绿色体系，仅用于提示：--warning #ad9100 / #fed201，--danger #dc2626 / #f87171。</p>
     </div>
 
     <div class="block">
@@ -873,8 +873,8 @@
       <table>
         <thead><tr><th>绿色</th><th>出现在</th></tr></thead>
         <tbody>
-          <tr><td><code>--accent</code> 浅 #c7f242 / 深 #d9ff3a</td><td>「选择图片」「生成矢量预览」主按钮、开关开启轨道、拖拽文件虚线框、焦点描边</td></tr>
-          <tr><td><code>--accent-icon</code> 浅 #8ab007 / 深 #d9ff3a</td><td>侧边栏选中项图标、工作流完成对勾、「预览」标题前状态点、空态大图标、信息条 / 提示条 / Toast / 语言列表对勾、图层小图标、直方图填充、笔刷粗细滑杆填充条与滑块描边、色阶手柄描边</td></tr>
+          <tr><td><code>--accent</code> 浅 #c7f222 / 深 #d9ff33</td><td>「选择图片」「生成矢量预览」主按钮、开关开启轨道、拖拽文件虚线框、焦点描边</td></tr>
+          <tr><td><code>--accent-icon</code> 浅 #8ab000 / 深 #d9ff33</td><td>侧边栏选中项图标、工作流完成对勾、「预览」标题前状态点、空态大图标、信息条 / 提示条 / Toast / 语言列表对勾、图层小图标、直方图填充、笔刷粗细滑杆填充条与滑块描边、色阶手柄描边</td></tr>
           <tr><td><code>--accent-text</code> / <code>--accent-strong</code></td><td>Divide 标签、推荐值徽标、步骤编号徽标、当前语言项文字、图层名与混合模式文字</td></tr>
           <tr><td><code>--accent-fg</code></td><td>主按钮文字、开关旋钮（浅色）、圆形对勾的勾线（浅色）</td></tr>
         </tbody>
@@ -886,16 +886,16 @@
       <table>
         <thead><tr><th>组合</th><th>对比度</th><th>结论</th></tr></thead>
         <tbody>
-          <tr><td>#111111 on #c7f242</td><td>14.57 : 1</td><td>主按钮可放大号 / 小号文字</td></tr>
-          <tr><td>#070707 on #d9ff3a</td><td>17.57 : 1</td><td>深色主按钮可放心用深色字</td></tr>
-          <tr><td>#d9ff3a on #070707</td><td>17.57 : 1</td><td>深色图标 / 文字足够清晰</td></tr>
-          <tr><td>#8ab007 on #fafafa</td><td>2.43 : 1</td><td>仅适合图标与短标签，不用于正文</td></tr>
-          <tr><td>#c7f242 on #fafafa</td><td>1.24 : 1</td><td>绝对不能当文字色，只能作底色</td></tr>
+          <tr><td>#111111 on #c7f222</td><td>14.52 : 1</td><td>主按钮可放大号 / 小号文字</td></tr>
+          <tr><td>#111111 on #d9ff33</td><td>16.46 : 1</td><td>深色主按钮可放心用深色字</td></tr>
+          <tr><td>#d9ff33 on #070707</td><td>17.56 : 1</td><td>深色图标 / 文字足够清晰</td></tr>
+          <tr><td>#8ab000 on #fafafa</td><td>2.43 : 1</td><td>仅适合图标与短标签，不用于正文</td></tr>
+          <tr><td>#c7f222 on #fafafa</td><td>1.25 : 1</td><td>绝对不能当文字色，只能作底色</td></tr>
         </tbody>
       </table>
       <ul class="notes">
         <li>绿色文字只用于短标签、徽标、当前项；说明性正文用 --text / --text-2。</li>
-        <li>亮柠檬绿（#c7f242 / #d9ff3a）只作填充，上面必须叠 --accent-fg，不要叠白色字。</li>
+        <li>亮柠檬绿（#c7f222 / #d9ff33）只作填充，上面必须叠 --accent-fg，不要叠白色字。</li>
         <li>弱化选中用中性灰底 + 灰描边（--accent-soft / --accent-border），不要用绿色降透明度替代。</li>
       </ul>
     </div>
@@ -903,10 +903,10 @@
     <div class="block">
       <h2>7. 品牌图形</h2>
       <p class="desc">应用内 Logo 与应用图标使用同一条绿色渐变（线性，(0,0) → (1,1)）。</p>
-      <div class="gradient-bar" style="background:linear-gradient(135deg,#e2ff7a 0%,#c7f242 55%,#a8d92b 100%)"></div>
+      <div class="gradient-bar" style="background:linear-gradient(135deg,#e2ff7a 0%,#c7f222 55%,#a8d92b 100%)"></div>
       <div class="gradient-info">
         <code data-copy="#e2ff7a">#e2ff7a · 0</code>
-        <code data-copy="#c7f242">#c7f242 · 0.55</code>
+        <code data-copy="#c7f222">#c7f222 · 0.55</code>
         <code data-copy="#a8d92b">#a8d92b · 1</code>
         <code data-copy="#111111">笔迹 #111111</code>
       </div>
@@ -956,7 +956,7 @@
             <div class="cf" data-l="#111111" data-d="#f5f5f5"><i style="background:#111111"></i><span class="cf-n">正文</span><span class="cf-h">#111111</span></div>
             <div class="cf" data-l="#555555" data-d="#b8b8b8"><i style="background:#555555"></i><span class="cf-n">次级</span><span class="cf-h">#555555</span></div>
             <div class="cf" data-l="#8a8a8a" data-d="#7e7e7e"><i style="background:#8a8a8a"></i><span class="cf-n">辅助</span><span class="cf-h">#8a8a8a</span></div>
-            <div class="cf" data-l="#8ab007" data-d="#d9ff3a"><i style="background:#8ab007"></i><span class="cf-n">强调</span><span class="cf-h">#8ab007</span></div>
+            <div class="cf" data-l="#8ab000" data-d="#d9ff33"><i style="background:#8ab000"></i><span class="cf-n">强调</span><span class="cf-h">#8ab000</span></div>
           </div>
         </div>
       </div>
@@ -974,9 +974,9 @@
             </div>
           </div>
           <div class="demo-colors">
-            <div class="cf" data-l="#c7f242" data-d="#d9ff3a"><i style="background:#c7f242"></i><span class="cf-n">主按钮</span><span class="cf-h">#c7f242</span></div>
-            <div class="cf" data-l="#b9e32f" data-d="#e6ff6b"><i style="background:#b9e32f"></i><span class="cf-n">主按钮 hover</span><span class="cf-h">#b9e32f</span></div>
-            <div class="cf" data-l="#111111" data-d="#070707"><i style="background:#111111"></i><span class="cf-n">按钮文字</span><span class="cf-h">#111111</span></div>
+            <div class="cf" data-l="#c7f222" data-d="#d9ff33"><i style="background:#c7f222"></i><span class="cf-n">主按钮</span><span class="cf-h">#c7f222</span></div>
+            <div class="cf" data-l="#b9e333" data-d="#e6ff66"><i style="background:#b9e333"></i><span class="cf-n">主按钮 hover</span><span class="cf-h">#b9e333</span></div>
+            <div class="cf" data-l="#111111" data-d="#111111"><i style="background:#111111"></i><span class="cf-n">按钮文字</span><span class="cf-h">#111111</span></div>
             <div class="cf" data-l="#d6d6d6" data-d="#3d3d3d"><i style="background:#d6d6d6"></i><span class="cf-n">次按钮描边</span><span class="cf-h">#d6d6d6</span></div>
           </div>
         </div>
@@ -1008,9 +1008,9 @@
           <div class="demo-colors">
             <div class="cf" data-l="#ededed" data-d="#121212"><i style="background:#ededed"></i><span class="cf-n">分段控件底</span><span class="cf-h">#ededed</span></div>
             <div class="cf" data-l="#ffffff" data-d="#282828"><i style="background:#ffffff"></i><span class="cf-n">选中块（raised）</span><span class="cf-h">#ffffff</span></div>
-            <div class="cf" data-l="#c7f242" data-d="#d9ff3a"><i style="background:#c7f242"></i><span class="cf-n">开关开启</span><span class="cf-h">#c7f242</span></div>
+            <div class="cf" data-l="#c7f222" data-d="#d9ff33"><i style="background:#c7f222"></i><span class="cf-n">开关开启</span><span class="cf-h">#c7f222</span></div>
             <div class="cf" data-l="#e6e6e6" data-d="#2e2e2e"><i style="background:#e6e6e6"></i><span class="cf-n">未填充轨道</span><span class="cf-h">#e6e6e6</span></div>
-            <div class="cf" data-l="#8ab007" data-d="#d9ff3a"><i style="background:#8ab007"></i><span class="cf-n">滑杆填充</span><span class="cf-h">#8ab007</span></div>
+            <div class="cf" data-l="#8ab000" data-d="#d9ff33"><i style="background:#8ab000"></i><span class="cf-n">滑杆填充</span><span class="cf-h">#8ab000</span></div>
           </div>
         </div>
       </div>
@@ -1033,7 +1033,7 @@
           </div>
           <div class="demo-colors">
             <div class="cf" data-l="#d6d6d6" data-d="#3d3d3d"><i style="background:#d6d6d6"></i><span class="cf-n">输入框描边</span><span class="cf-h">#d6d6d6</span></div>
-            <div class="cf" data-l="#8ab007" data-d="#d9ff3a"><i style="background:#8ab007"></i><span class="cf-n">聚焦描边</span><span class="cf-h">#8ab007</span></div>
+            <div class="cf" data-l="#8ab000" data-d="#d9ff33"><i style="background:#8ab000"></i><span class="cf-n">聚焦描边</span><span class="cf-h">#8ab000</span></div>
             <div class="cf" data-l="#f4f4f4" data-d="#1d1d1d"><i style="background:#f4f4f4"></i><span class="cf-n">只读字段底</span><span class="cf-h">#f4f4f4</span></div>
           </div>
         </div>
@@ -1073,9 +1073,9 @@
           <div class="demo-colors">
             <div class="cf" data-l="#ececec" data-d="#2e2e2e"><i style="background:#ececec"></i><span class="cf-n">选中项底</span><span class="cf-h">#ececec</span></div>
             <div class="cf" data-l="#dcdcdc" data-d="#3d3d3d"><i style="background:#dcdcdc"></i><span class="cf-n">选中项描边</span><span class="cf-h">#dcdcdc</span></div>
-            <div class="cf" data-l="#8ab007" data-d="#d9ff3a"><i style="background:#8ab007"></i><span class="cf-n">图标 / 对勾</span><span class="cf-h">#8ab007</span></div>
+            <div class="cf" data-l="#8ab000" data-d="#d9ff33"><i style="background:#8ab000"></i><span class="cf-n">图标 / 对勾</span><span class="cf-h">#8ab000</span></div>
             <div class="cf" data-l="#dddddd" data-d="#2c2c2c"><i style="background:#dddddd"></i><span class="cf-n">画布点阵</span><span class="cf-h">#dddddd</span></div>
-            <div class="cf" data-l="#c7f242" data-d="#d9ff3a"><i style="background:#c7f242"></i><span class="cf-n">进度条</span><span class="cf-h">#c7f242</span></div>
+            <div class="cf" data-l="#c7f222" data-d="#d9ff33"><i style="background:#c7f222"></i><span class="cf-n">进度条</span><span class="cf-h">#c7f222</span></div>
           </div>
         </div>
       </div>
@@ -1102,20 +1102,20 @@
           <div class="demo-colors">
             <div class="cf" data-l="#f4f4f4" data-d="#1d1d1d"><i style="background:#f4f4f4"></i><span class="cf-n">信息条底</span><span class="cf-h">#f4f4f4</span></div>
             <div class="cf" data-l="#e8e8e8" data-d="#333333"><i style="background:#e8e8e8"></i><span class="cf-n">描边</span><span class="cf-h">#e8e8e8</span></div>
-            <div class="cf" data-l="#fff7ed" data-d="#2a2113"><i style="background:#fff7ed"></i><span class="cf-n">警告底</span><span class="cf-h">#fff7ed</span></div>
-            <div class="cf" data-l="#b45309" data-d="#fbbf24"><i style="background:#b45309"></i><span class="cf-n">警告文字</span><span class="cf-h">#b45309</span></div>
+            <div class="cf" data-l="#fffae2" data-d="#2e2500"><i style="background:#fffae2"></i><span class="cf-n">警告底</span><span class="cf-h">#fffae2</span></div>
+            <div class="cf" data-l="#ad9100" data-d="#fed201"><i style="background:#ad9100"></i><span class="cf-n">警告文字</span><span class="cf-h">#ad9100</span></div>
             <div class="cf" data-l="#fef2f2" data-d="#2b1717"><i style="background:#fef2f2"></i><span class="cf-n">危险底</span><span class="cf-h">#fef2f2</span></div>
             <div class="cf" data-l="#dc2626" data-d="#f87171"><i style="background:#dc2626"></i><span class="cf-n">危险文字</span><span class="cf-h">#dc2626</span></div>
           </div>
         </div>
       </div>
     </div>
-    <p class="hint">深色模式下对应值：背景 #070707、面板 #121212、次级块 #1d1d1d、强调 #d9ff3a、前景 #070707、描边 #333333。</p>
+    <p class="hint">深色模式下对应值：背景 #070707、面板 #121212、次级块 #1d1d1d、强调 #d9ff33、前景 #111111、描边 #333333。</p>
   </section>
 
-  <!-- ============================ 标题设计 ============================ -->
+  <!-- ============================ 标题示例 ============================ -->
   <section class="view" id="view-title" hidden>
-    <h2 style="margin-top:22px">标题设计</h2>
+    <h2 style="margin-top:22px">标题示例</h2>
     <p class="desc">自绘标题栏（Tauri 关闭系统装饰，<code>decorations: false</code>）的 1:1 还原：左侧 Logo + 产品名，右侧语言选择、主题切换、设置、分隔线与三个窗口按钮。右侧列出该模式的实际色号，点击复制。</p>
 
     <div class="frames">
@@ -1126,7 +1126,7 @@
               <defs>
                 <linearGradient id="tb-logo-a" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0" stop-color="#e2ff7a" />
-                  <stop offset="0.55" stop-color="#c7f242" />
+                  <stop offset="0.55" stop-color="#c7f222" />
                   <stop offset="1" stop-color="#a8d92b" />
                 </linearGradient>
               </defs>
@@ -1184,7 +1184,7 @@
               <defs>
                 <linearGradient id="tb-logo-b" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0" stop-color="#e2ff7a" />
-                  <stop offset="0.55" stop-color="#c7f242" />
+                  <stop offset="0.55" stop-color="#c7f222" />
                   <stop offset="1" stop-color="#a8d92b" />
                 </linearGradient>
               </defs>
@@ -1264,7 +1264,7 @@
             <div class="vc" data-copy="#555555"><i style="background:#555555"></i><span class="vc-n">选项文字</span><span class="vc-h">#555555</span></div>
             <div class="vc" data-copy="#f0f0f0"><i style="background:#f0f0f0"></i><span class="vc-n">选项悬停底</span><span class="vc-h">#f0f0f0</span></div>
             <div class="vc" data-copy="#ececec"><i style="background:#ececec"></i><span class="vc-n">当前项底</span><span class="vc-h">#ececec</span></div>
-            <div class="vc" data-copy="#8ab007"><i style="background:#8ab007"></i><span class="vc-n">当前项文字 / 勾选</span><span class="vc-h">#8ab007</span></div>
+            <div class="vc" data-copy="#8ab000"><i style="background:#8ab000"></i><span class="vc-n">当前项文字 / 勾选</span><span class="vc-h">#8ab000</span></div>
           </div>
         </div>
 
@@ -1291,7 +1291,7 @@
             <div class="vc" data-copy="#b8b8b8"><i style="background:#b8b8b8"></i><span class="vc-n">选项文字</span><span class="vc-h">#b8b8b8</span></div>
             <div class="vc" data-copy="#282828"><i style="background:#282828"></i><span class="vc-n">选项悬停底</span><span class="vc-h">#282828</span></div>
             <div class="vc" data-copy="#2e2e2e"><i style="background:#2e2e2e"></i><span class="vc-n">当前项底</span><span class="vc-h">#2e2e2e</span></div>
-            <div class="vc" data-copy="#d9ff3a"><i style="background:#d9ff3a"></i><span class="vc-n">当前项文字 / 勾选</span><span class="vc-h">#d9ff3a</span></div>
+            <div class="vc" data-copy="#d9ff33"><i style="background:#d9ff33"></i><span class="vc-n">当前项文字 / 勾选</span><span class="vc-h">#d9ff33</span></div>
           </div>
         </div>
       </div>
@@ -1347,9 +1347,9 @@
           <div class="vhead">深色视频</div>
           <div class="vc" data-copy="#0e0e0e"><i style="background:#0e0e0e"></i><span class="vc-n">画面底</span><span class="vc-h">#0e0e0e</span></div>
           <div class="vc" data-copy="#1a1a1a"><i style="background:#1a1a1a"></i><span class="vc-n">块面 / 字幕底</span><span class="vc-h">#1a1a1a</span></div>
-          <div class="vc" data-copy="#d9ff3a"><i style="background:#d9ff3a"></i><span class="vc-n">主强调</span><span class="vc-h">#d9ff3a</span></div>
-          <div class="vc" data-copy="#e6ff6b"><i style="background:#e6ff6b"></i><span class="vc-n">次高光</span><span class="vc-h">#e6ff6b</span></div>
-          <div class="vc" data-copy="#8ab007"><i style="background:#8ab007"></i><span class="vc-n">弱强调</span><span class="vc-h">#8ab007</span></div>
+          <div class="vc" data-copy="#d9ff33"><i style="background:#d9ff33"></i><span class="vc-n">主强调</span><span class="vc-h">#d9ff33</span></div>
+          <div class="vc" data-copy="#e6ff66"><i style="background:#e6ff66"></i><span class="vc-n">次高光</span><span class="vc-h">#e6ff66</span></div>
+          <div class="vc" data-copy="#8ab000"><i style="background:#8ab000"></i><span class="vc-n">弱强调</span><span class="vc-h">#8ab000</span></div>
           <div class="vc" data-copy="#f5f5f5"><i style="background:#f5f5f5"></i><span class="vc-n">主文字</span><span class="vc-h">#f5f5f5</span></div>
           <div class="vc" data-copy="#b8b8b8"><i style="background:#b8b8b8"></i><span class="vc-n">次文字</span><span class="vc-h">#b8b8b8</span></div>
           <div class="vc" data-copy="#303030"><i style="background:#303030"></i><span class="vc-n">描边 / 网格</span><span class="vc-h">#303030</span></div>
@@ -1368,9 +1368,9 @@
           <div class="vhead">浅色视频</div>
           <div class="vc" data-copy="#fafafa"><i style="background:#fafafa"></i><span class="vc-n">画面底</span><span class="vc-h">#fafafa</span></div>
           <div class="vc" data-copy="#ffffff"><i style="background:#ffffff"></i><span class="vc-n">块面 / 字幕底</span><span class="vc-h">#ffffff</span></div>
-          <div class="vc" data-copy="#c7f242"><i style="background:#c7f242"></i><span class="vc-n">高亮块</span><span class="vc-h">#c7f242</span></div>
-          <div class="vc" data-copy="#8ab007"><i style="background:#8ab007"></i><span class="vc-n">主强调</span><span class="vc-h">#8ab007</span></div>
-          <div class="vc" data-copy="#b9e32f"><i style="background:#b9e32f"></i><span class="vc-n">亮绿点</span><span class="vc-h">#b9e32f</span></div>
+          <div class="vc" data-copy="#c7f222"><i style="background:#c7f222"></i><span class="vc-n">高亮块</span><span class="vc-h">#c7f222</span></div>
+          <div class="vc" data-copy="#8ab000"><i style="background:#8ab000"></i><span class="vc-n">主强调</span><span class="vc-h">#8ab000</span></div>
+          <div class="vc" data-copy="#b9e333"><i style="background:#b9e333"></i><span class="vc-n">亮绿点</span><span class="vc-h">#b9e333</span></div>
           <div class="vc" data-copy="#111111"><i style="background:#111111"></i><span class="vc-n">主文字</span><span class="vc-h">#111111</span></div>
           <div class="vc" data-copy="#555555"><i style="background:#555555"></i><span class="vc-n">次文字</span><span class="vc-h">#555555</span></div>
           <div class="vc" data-copy="#e8e8e8"><i style="background:#e8e8e8"></i><span class="vc-n">描边 / 网格</span><span class="vc-h">#e8e8e8</span></div>
@@ -1385,9 +1385,9 @@
         <tbody>
           <tr><td>画面底色</td><td class="cell-hex" data-copy="#0e0e0e">#0e0e0e</td><td class="cell-hex" data-copy="#fafafa">#fafafa</td><td>不用纯黑纯白，留出压缩余量</td></tr>
           <tr><td>块面 / 字幕底</td><td class="cell-hex" data-copy="#1a1a1a">#1a1a1a</td><td class="cell-hex" data-copy="#ffffff">#ffffff</td><td>字幕、图卡、图表底板</td></tr>
-          <tr><td>主强调（标题、关键线条）</td><td class="cell-hex" data-copy="#d9ff3a">#d9ff3a</td><td class="cell-hex" data-copy="#8ab007">#8ab007</td><td>每帧只出现一处，面积不超过 10%</td></tr>
-          <tr><td>次高光（描边、下划线、图标）</td><td class="cell-hex" data-copy="#e6ff6b">#e6ff6b</td><td class="cell-hex" data-copy="#c7f242">#c7f242</td><td>与主强调同色相，明度错开</td></tr>
-          <tr><td>弱强调（小图标、辅助线）</td><td class="cell-hex" data-copy="#8ab007">#8ab007</td><td class="cell-hex" data-copy="#b9e32f">#b9e32f</td><td>信息密度高时降一档</td></tr>
+          <tr><td>主强调（标题、关键线条）</td><td class="cell-hex" data-copy="#d9ff33">#d9ff33</td><td class="cell-hex" data-copy="#8ab000">#8ab000</td><td>每帧只出现一处，面积不超过 10%</td></tr>
+          <tr><td>次高光（描边、下划线、图标）</td><td class="cell-hex" data-copy="#e6ff66">#e6ff66</td><td class="cell-hex" data-copy="#c7f222">#c7f222</td><td>与主强调同色相，明度错开</td></tr>
+          <tr><td>弱强调（小图标、辅助线）</td><td class="cell-hex" data-copy="#8ab000">#8ab000</td><td class="cell-hex" data-copy="#b9e333">#b9e333</td><td>信息密度高时降一档</td></tr>
           <tr><td>主文字</td><td class="cell-hex" data-copy="#f5f5f5">#f5f5f5</td><td class="cell-hex" data-copy="#111111">#111111</td><td>标题与关键信息</td></tr>
           <tr><td>次文字</td><td class="cell-hex" data-copy="#b8b8b8">#b8b8b8</td><td class="cell-hex" data-copy="#555555">#555555</td><td>说明、时间码、元信息</td></tr>
           <tr><td>描边 / 网格</td><td class="cell-hex" data-copy="#303030">#303030</td><td class="cell-hex" data-copy="#e8e8e8">#e8e8e8</td><td>分隔线、框图、安全框参考</td></tr>
@@ -1395,8 +1395,8 @@
       </table>
       <ul class="notes">
         <li>视频里绿色面积要克制：一帧只留一个视觉焦点，其余用灰阶承载信息。</li>
-        <li>深色视频的主强调用 <code data-copy="#d9ff3a">#d9ff3a</code>，不要用 #c7f242，后者在暗场里偏脏。</li>
-        <li>浅色视频优先用 <code data-copy="#8ab007">#8ab007</code> 作文字与线条，<code data-copy="#c7f242">#c7f242</code> 只做色块底。</li>
+        <li>深色视频的主强调用 <code data-copy="#d9ff33">#d9ff33</code>，不要用 #c7f222，后者在暗场里偏脏。</li>
+        <li>浅色视频优先用 <code data-copy="#8ab000">#8ab000</code> 作文字与线条，<code data-copy="#c7f222">#c7f222</code> 只做色块底。</li>
         <li>投影 / 会议屏场景整体提高一档明度：深色底用 #1a1a1a，浅色底用 #ffffff。</li>
       </ul>
     </div>
