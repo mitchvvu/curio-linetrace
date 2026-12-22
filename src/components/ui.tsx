@@ -22,9 +22,9 @@ export function Logo({ size = 24 }: { size?: number }) {
     >
       <defs>
         <linearGradient id="curio-logo-bg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ff8a5c" />
-          <stop offset="0.55" stopColor="#ff6a4a" />
-          <stop offset="1" stopColor="#ff542d" />
+          <stop offset="0" stopColor="#e2ff7a" />
+          <stop offset="0.55" stopColor="#c7f242" />
+          <stop offset="1" stopColor="#a8d92b" />
         </linearGradient>
       </defs>
       <g transform="translate(30.7 30.7) scale(2.2638)">
@@ -38,7 +38,7 @@ export function Logo({ size = 24 }: { size?: number }) {
           d="M74 300 C 90 270, 106 240, 128 240 C 150 240, 158 282, 182 282 C 208 282, 215 172, 250 172 C 282 172, 305 222, 320 252"
           transform="translate(33.55 26.4) scale(0.85)"
           fill="none"
-          stroke="#fff"
+          stroke="#111111"
           strokeWidth="35.3"
           strokeLinecap="round"
           strokeLinejoin="round"
