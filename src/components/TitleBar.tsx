@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import {
   Check,
@@ -84,20 +84,26 @@ export function TitleBar({
 
   const appWindow = getCurrentWindow();
 
+  const onTitlebarMouseDown = (event: ReactMouseEvent<HTMLElement>) => {
+    if (event.button !== 0) return;
+    const target = event.target as HTMLElement;
+    if (target.closest(".titlebar-actions")) return;
+    if (event.detail >= 2) {
+      windowAction(() => appWindow.toggleMaximize());
+      return;
+    }
+    // 显式发起拖拽，避免 toggleMaximize 之后 data-tauri-drag-region 失效
+    windowAction(() => appWindow.startDragging());
+  };
+
   return (
-    <header
-      className="titlebar"
-      data-tauri-drag-region
-      onDoubleClick={() => windowAction(() => appWindow.toggleMaximize())}
-    >
-      <div className="titlebar-brand" data-tauri-drag-region>
+    <header className="titlebar" onMouseDown={onTitlebarMouseDown}>
+      <div className="titlebar-brand">
         <Logo size={22} />
-        <span className="brand-name" data-tauri-drag-region>
-          {t("app.name")}
-        </span>
+        <span className="brand-name">{t("app.name")}</span>
       </div>
 
-      <div className="titlebar-spacer" data-tauri-drag-region />
+      <div className="titlebar-spacer" />
 
       <div className="titlebar-actions">
         <div className="lang-select" ref={langRef}>

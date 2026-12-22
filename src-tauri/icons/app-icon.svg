@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FF8A5C"/>
-      <stop offset="0.55" stop-color="#FF6A4A"/>
-      <stop offset="1" stop-color="#FF542D"/>
+      <stop offset="0" stop-color="#E2FF7A"/>
+      <stop offset="0.55" stop-color="#C7F242"/>
+      <stop offset="1" stop-color="#A8D92B"/>
     </linearGradient>
   </defs>
   <g transform="translate(30.7 30.7) scale(2.2638)">
     <path d="M413.07,272.44l-122.68-212.5c-24.81-42.96-79.73-57.68-122.69-32.88-13.65,7.88-24.99,19.22-32.88,32.88L12.14,272.44c-24.8,42.95-10.09,97.88,32.87,122.68,13.66,7.89,29.14,12.04,44.91,12.04h245.37c49.6,0,89.82-40.22,89.82-89.82,0-15.76-4.15-31.25-12.04-44.9ZM282.92,303.31c0-15.5,12.57-28.07,28.07-28.07s28.06,12.57,28.06,28.07-12.56,28.07-28.06,28.07-28.07-12.57-28.07-28.07Z" fill="url(#bg)"/>
     <path d="M74 300 C 90 270, 106 240, 128 240 C 150 240, 158 282, 182 282 C 208 282, 215 172, 250 172 C 282 172, 305 222, 320 252"
           transform="translate(33.55 26.4) scale(0.85)"
-          fill="none" stroke="#FFFFFF" stroke-width="35.3" stroke-linecap="round" stroke-linejoin="round"/>
+          fill="none" stroke="#111111" stroke-width="35.3" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>
